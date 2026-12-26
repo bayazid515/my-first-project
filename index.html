@@ -1,74 +1,247 @@
+নেন হুজুর, পুরা Custom কোডটা আবার দিলাম। এইটা পুরাটা কপি করে *index.html* এ বসাবেন।
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="bn"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>বড়াইল আল-জামিয়াতুল কুরআনিয়া মাদ্রাসা</title>
 <style>
-body{font-family:sans-serif;background:#f0f7f0;margin:0;padding:15px}
-h1,h2{color:#0a6b2d;text-align:center}
-.card{background:#fff;padding:15px;margin:10px 0;border-radius:12px;box-shadow:0 2px 5px #ccc}
-input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#0a6b2d;color:#fff;border:none;font-weight:bold}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px}
-</style>
-</head>
-<body>
-<h1>বড়াইল আল-জামিয়াতুল কুরআনিয়া কওমী ও এতিমখানা মাদ্রাসা</h1>
-<p style="text-align:center">বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ</p>
+*{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#f2f8f2;color:#123}
+.top{background:#064d20;color:#fff;text-align:center;padding:10px}.top a{color:#ffd54f;font-weight:bold;text-decoration:none}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 16px;position:sticky;top:0;z-index:9;box-shadow:0 2px 8px #ddd}
+.logo{font-size:20px;font-weight:bold;color:#0a6b2d}.logo small{display:block;font-size:13px;color:#555}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav button{border:0;background:#e8f5e9;padding:10px 12px;border-radius:8px;font-weight:bold}
+nav .green,.btn{background:#0a9b3a;color:#fff}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;padding:34px 20px;background:linear-gradient(120deg,#fff,#dff3df)}
+.hero h1{font-size:36px;color:#075c27;line-height:1.4;margin:12px 0}
+.badge{border:1px solid #0a6b2d;color:#0a6b2d;padding:7px 14px;border-radius:25px;display:inline-block}
+.hero img{width:100%;height:350px;object-fit:cover;border-radius:45% 45% 18px 18px;border:5px solid #0a6b2d}
+.quote{background:#fff;padding:15px;border-radius:13px;box-shadow:0 3px 12px #bbb;text-align:center;margin-top:12px}
+main{max-width:1100px;margin:auto;padding:15px}h2{text-align:center;color:#075c27;font-size:28px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dept{background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #ccc;padding-bottom:14px}
+.dept img{width:100%;height:185px;object-fit:cover}.dept h3,.dept p{padding:0 16px}.dept h3{color:#0a6b2d}
+.panel{background:#fff;padding:19px;margin:14px 0;border-radius:16px;box-shadow:0 2px 9px #ccc}
+input,select,button{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:9px;font-size:16px}
+.btn{border:0;font-weight:bold}.hide{display:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.box{background:#064d20;color:#fff;text-align:center;padding:18px;border-radius:13px}.box b{font-size:26px;color:#ffd54f}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #ddd;padding:8px}.scroll{overflow:auto}
+.small{width:auto;padding:7px 10px}.blue{background:#1565c0;color:#fff;border:0}.red{background:#c62828;color:#fff;border:0}
+.call{display:inline-block;background:#0a6b2d;color:#fff;padding:13px 20px;border-radius:9px;text-decoration:none;font-weight:bold;margin:5px}.wa{background:#25D366}
+footer{background:#064d20;color:#fff;text-align:center;padding:20px}footer a{color:#ffd54f}
+@media(max-width:750px){.hero{grid-template-columns:1fr}.hero h1{font-size:27px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;top:0;left:0;width:100%}}
+</style></head><body>
 
-<div class="card"><h2>হিসাব</h2><div id="hisab"></div></div>
+<div class="top">📞 মোবাইল: <a id="topMobile" href="tel:01818698977">01818698977</a> | 📍 <span class="addr">বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ</span> | <span id="net"></span></div>
 
-<div class="card">
-<h2>ছাত্র ভর্তি</h2>
-<input id="sname" placeholder="ছাত্রের নাম">
-<input id="fname" placeholder="পিতার নাম">
-<input id="mobile" placeholder="মোবাইল নম্বর">
-<select id="bibhag"><option>নূরানী</option><option>নাযেরা</option><option>হিফজ</option></select>
-<select id="etim"><option>এতিম না</option><option>এতিম</option><option>গোরাবা</option></select>
-<button onclick="vorti()">ভর্তি করুন</button>
-<div id="chatroList"></div>
+<header>
+<div class="logo">🕌 <span class="mname">বড়াইল আল-জামিয়াতুল কুরআনিয়া</span><small>কওমী ও এতিমখানা মাদ্রাসা</small></div>
+<nav>
+<button class="green" onclick="page('home')">🏠 হোম</button>
+<button onclick="page('vorti')">🎓 ভর্তি</button>
+<button onclick="page('hajira')">✅ হাজিরা</button>
+<button onclick="page('fee')">🧾 ফি/বেতন</button>
+<button onclick="page('hifz')">📖 হিফজ</button>
+<button onclick="page('roshid')">📚 রশিদ</button>
+<button onclick="page('admin')">📒 হিসাব</button>
+<button onclick="page('doc')">📄 ডকুমেন্ট</button>
+<button onclick="page('settings')">⚙️ সেটিংস</button>
+</nav></header>
+
+<div id="home">
+<section class="hero">
+<div><span class="badge">☪ আসসালামু আলাইকুম ওয়া রহমাতুল্লাহ</span>
+<h1><span class="mname">বড়াইল আল-জামিয়াতুল কুরআনিয়া</span><br>কওমী ও এতিমখানা মাদ্রাসা</h1>
+<p style="font-size:18px">📍 <span class="addr">বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ</span><br>📞 মোবাইল: <b class="mobileText">01818698977</b></p>
+<p id="aboutText">দ্বীনি শিক্ষা, কুরআনের আলো ও সুন্দর চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ। নূরানী থেকে নাযেরা ও হিফজ পর্যন্ত সম্পূর্ণ ব্যবস্থা রয়েছে।</p>
+<p><b>ভর্তি ফি: <span id="showVfee">-</span> টাকা | মাসিক ফি: <span id="showMfee">-</span> টাকা</b></p>
+<button class="btn" style="width:auto;padding:14px 24px" onclick="page('vorti')">অনলাইন ভর্তি করুন →</button><br>
+<a class="call" id="callBtn" href="tel:01818698977">📞 কল করুন</a>
+<a class="call wa" id="waBtn" href="https://wa.me/8801818698977" target="_blank">💬 WhatsApp</a>
 </div>
-
-<div class="card">
-<h2>মাসিক ফি</h2>
-<input id="feeName" placeholder="ছাত্রের নাম">
-<input id="feeTk" type="number" placeholder="টাকার পরিমাণ">
-<button onclick="add('fee')">ফি জমা করুন</button>
+<div><img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=900">
+<div class="quote">“কুরআনই আমাদের জীবনের আলো, দ্বীনই আমাদের পথের দিশা।”</div></div>
+</section>
+<main><h2>আমাদের বিভাগসমূহ</h2>
+<div class="cards">
+<div class="dept"><img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?w=800"><h3>📖 নূরানী বিভাগ</h3><p>আরবি হরফ, মাখরাজ ও সহীহ উচ্চারণে কুরআন শিক্ষার ভিত্তি।</p></div>
+<div class="dept"><img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=800"><h3>📗 নাযেরা বিভাগ</h3><p>দেখে দেখে শুদ্ধভাবে কুরআন তিলাওয়াত ও তাজবিদ চর্চা।</p></div>
+<div class="dept"><img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?w=800"><h3>🎓 হিফজ বিভাগ</h3><p>অভিজ্ঞ হুজুরদের তত্ত্বাবধানে সম্পূর্ণ কুরআন হিফজ।</p></div>
 </div>
+<h2>মাদ্রাসার তথ্য</h2><div class="grid">
+<div class="box"><b id="totalS">০</b><br>মোট ছাত্র</div>
+<div class="box"><b id="totalE">০</b><br>এতিম/গোরাবা</div>
+<div class="box"><b>৩</b><br>বিভাগ</div>
+<div class="box"><b id="totalR">০</b><br>সংরক্ষিত রশিদ</div>
+</div></main></div>
 
-<div class="card">
-<h2>গোরাবা দান সদকাহ</h2>
+<main>
+<section id="settings" class="panel hide"><h2>⚙️ সকল সিস্টেম Custom সেটিংস</h2>
+<label>মাদ্রাসার নাম<input id="setName"></label>
+<label>ঠিকানা<input id="setAddr"></label>
+<label>মোবাইল / WhatsApp নাম্বার<input id="setMobile"></label>
+<label>ভর্তি ফি টাকা<input id="setVfee" type="number"></label>
+<label>মাসিক ফি টাকা<input id="setMfee" type="number"></label>
+<label>মাদ্রাসা সম্পর্কে লেখা<input id="setAbout"></label>
+<label>রশিদের নিচে লেখা<input id="setNote"></label>
+<button class="btn" onclick="saveSettings()">✅ সেটিংস সংরক্ষণ করুন</button></section>
+
+<section id="vorti" class="panel hide"><h2>🎓 অনলাইন ভর্তি</h2>
+<input id="sname" placeholder="ছাত্রের নাম *"><input id="fname" placeholder="পিতার নাম">
+<input id="mname" placeholder="মাতার নাম"><input id="mobile" placeholder="মোবাইল নাম্বার">
+<input id="nid" placeholder="জন্ম নিবন্ধন নাম্বার"><input id="gram" placeholder="গ্রাম, ইউনিয়ন, উপজেলা, জেলা">
+<select id="bibhag"><option>নূরানী</option><option>নাযেরা</option><option>হিফজ</option><option>কিতাব বিভাগ</option></select>
+<select id="etim"><option>সাধারণ</option><option>এতিম</option><option>গোরাবা</option></select>
+<input id="vfee" type="number" placeholder="ভর্তি ফি টাকা">
+<button class="btn" onclick="addStudent()">ভর্তি সংরক্ষণ ও রশিদ</button>
+<input id="search" placeholder="🔍 নাম / মোবাইল দিয়ে ছাত্র খুঁজুন" oninput="show()">
+<div class="scroll"><table id="stable"></table></div></section>
+
+<section id="hajira" class="panel hide"><h2>✅ দৈনিক হাজিরা</h2>
+<input id="hName" placeholder="ছাত্রের নাম">
+<select id="hType"><option>উপস্থিত</option><option>অনুপস্থিত</option><option>ছুটি</option></select>
+<button class="btn" onclick="record('হাজিরা: '+hName.value+' - '+hType.value,'হাজিরা')">হাজিরা সংরক্ষণ</button></section>
+
+<section id="fee" class="panel hide">
+<h2>🧾 মাসিক ফি রশিদ</h2>
+<input id="feeName" placeholder="ছাত্রের নাম"><input id="feeMonth" placeholder="মাসের নাম">
+<input id="feeTk" type="number" placeholder="টাকা">
+<button class="btn" onclick="receiptMake('মাসিক ফি',feeName.value,'মাসিক ফি '+feeMonth.value,feeTk.value)">ফি রশিদ সংরক্ষণ PDF</button>
+<h2>👨‍🏫 শিক্ষক বেতন রশিদ</h2>
+<input id="tName" placeholder="শিক্ষকের নাম"><input id="tMonth" placeholder="কোন মাসের বেতন">
+<input id="tTk" type="number" placeholder="বেতনের টাকা">
+<button class="btn" onclick="receiptMake('শিক্ষক বেতন',tName.value,'বেতন '+tMonth.value,tTk.value)">বেতন রশিদ সংরক্ষণ PDF</button>
+<h2>🤲 দান সদকাহ রশিদ</h2>
 <input id="danName" placeholder="দাতার নাম">
-<input id="danTk" type="number" placeholder="টাকার পরিমাণ">
-<button onclick="add('dan')">দান জমা করুন</button>
-</div>
+<select id="danType"><option>গোরাবা</option><option>সদকাহ</option><option>যাকাত</option><option>লিল্লাহ</option><option>এতিম ফান্ড</option></select>
+<input id="danTk" type="number" placeholder="টাকা">
+<button class="btn" onclick="receiptMake('দান',danName.value,danType.value+' দান',danTk.value)">দান রশিদ সংরক্ষণ PDF</button>
+</section>
 
-<div class="card">
-<h2>আয় ব্যয় হিসাব</h2>
-<input id="ayName" placeholder="কিসের আয় / ব্যয়">
-<input id="ayTk" type="number" placeholder="টাকার পরিমাণ">
+<section id="hifz" class="panel hide"><h2>📖 হিফজ রিপোর্ট</h2>
+<input id="hfName" placeholder="ছাত্রের নাম"><input id="hfPara" placeholder="পারা / পৃষ্ঠা">
+<input id="hfSabak" placeholder="আজকের সবক">
+<select id="hfMark"><option>মুমতায</option><option>জায়্যিদ জিদ্দান</option><option>জায়্যিদ</option><option>দুর্বল</option></select>
+<button class="btn" onclick="record('হিফজ: '+hfName.value+' '+hfPara.value+' '+hfSabak.value+' '+hfMark.value,'হিফজ')">রিপোর্ট সংরক্ষণ</button></section>
+
+<section id="roshid" class="panel hide"><h2>📚 সংরক্ষিত সব রশিদ</h2>
+<input id="rSearch" placeholder="🔍 নাম / রশিদ নং / মাস দিয়ে খুঁজুন" oninput="show()">
+<select id="rType" onchange="show()"><option value="">সব প্রকার</option><option>ভর্তি ফি</option><option>মাসিক ফি</option><option>শিক্ষক বেতন</option><option>দান</option></select>
+<div class="scroll"><table id="rtable"></table></div></section>
+
+<section id="admin" class="panel hide"><h2>📒 আয় ব্যয় ও মোট হিসাব</h2>
+<div class="grid" id="hisab"></div>
 <select id="ayType"><option value="ay">আয়</option><option value="bay">ব্যয়</option></select>
-<button onclick="add('aybay')">হিসাব যোগ করুন</button>
-<div id="list"></div>
-</div>
+<input id="ayName" placeholder="বিবরণ"><input id="ayTk" type="number" placeholder="টাকা">
+<button class="btn" onclick="aybay()">লেনদেন যোগ করুন</button>
+<button class="btn" onclick="report()">📄 হিসাব রিপোর্ট PDF</button>
+<button class="btn" onclick="backup()">⬇️ ব্যাকআপ ডাউনলোড</button>
+<label>ব্যাকআপ আপলোড<input type="file" accept=".json" onchange="restore(this)"></label>
+<div class="scroll"><table id="ltable"></table></div></section>
+
+<section id="doc" class="panel hide"><h2>📄 PDF ডকুমেন্ট সংরক্ষণ</h2>
+<input id="docName" placeholder="ডকুমেন্টের নাম">
+<input id="docFile" type="file" accept=".pdf,image/*">
+<button class="btn" onclick="addDoc()">ডকুমেন্ট সংরক্ষণ</button>
+<div id="docList"></div></section>
+
+<div id="printArea" class="panel hide"></div>
+</main>
+
+<footer>🕌 <span class="mname">বড়াইল আল-জামিয়াতুল কুরআনিয়া</span> কওমী ও এতিমখানা মাদ্রাসা<br>
+📍 <span class="addr">বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ</span><br>
+📞 মোবাইল: <a class="mobileText" href="tel:01818698977">01818698977</a></footer>
 
 <script>
-let data=JSON.parse(localStorage.getItem('madrasa')||'{"chatro":[],"fee":0,"dan":0,"ay":0,"bay":0,"list":[]}');
-function save(){localStorage.setItem('madrasa',JSON.stringify(data));show()}
-function vorti(){data.chatro.push(sname.value+' - '+bibhag.value+' - '+etim.value);save()}
-function add(t){
- if(t=='fee'){data.fee+=+feeTk.value;data.list.push('মাসিক ফি: '+feeName.value+' '+feeTk.value+' টাকা')}
- if(t=='dan'){data.dan+=+danTk.value;data.list.push('গোরাবা দান: '+danName.value+' '+danTk.value+' টাকা')}
- if(t=='aybay'){if(ayType.value=='ay')data.ay+=+ayTk.value;else data.bay+=+ayTk.value;data.list.push(ayName.value+' '+ayTk.value+' টাকা')}
- save();
+let D=JSON.parse(localStorage.getItem('madrasaCustom')||'{"s":[],"list":[],"receipts":[],"docs":[],"fee":0,"dan":0,"ay":0,"bay":0,"salary":0,"no":1000,"set":{"name":"বড়াইল আল-জামিয়াতুল কুরআনিয়া","addr":"বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ","mobile":"01818698977","vfee":"","mfee":"","about":"দ্বীনি শিক্ষা, কুরআনের আলো ও সুন্দর চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।","note":"জাযাকুমুল্লাহু খাইরান"}}');
+function save(){try{localStorage.setItem('madrasaCustom',JSON.stringify(D))}catch(e){alert('জায়গা শেষ')}applySet();show()}
+function today(){return new Date().toLocaleDateString('bn-BD')}
+function net(){document.getElementById('net').innerText=navigator.onLine?'🟢 অনলাইন':'🔴 অফলাইন'}
+addEventListener('online',net);addEventListener('offline',net);net();
+function applySet(){
+ let s=D.set;
+ document.querySelectorAll('.mname').forEach(x=>x.innerText=s.name);
+ document.querySelectorAll('.addr').forEach(x=>x.innerText=s.addr);
+ document.querySelectorAll('.mobileText').forEach(x=>{x.innerText=s.mobile;x.href='tel:'+s.mobile});
+ topMobile.innerText=s.mobile;topMobile.href='tel:'+s.mobile;
+ callBtn.href='tel:'+s.mobile;waBtn.href='https://wa.me/88'+s.mobile;
+ aboutText.innerText=s.about;showVfee.innerText=s.vfee||'-';showMfee.innerText=s.mfee||'-';
+ setName.value=s.name;setAddr.value=s.addr;setMobile.value=s.mobile;
+ setVfee.value=s.vfee;setMfee.value=s.mfee;setAbout.value=s.about;setNote.value=s.note;
+ if(!vfee.value)vfee.value=s.vfee;if(!feeTk.value)feeTk.value=s.mfee;
 }
+function saveSettings(){
+ D.set={name:setName.value,addr:setAddr.value,mobile:setMobile.value,vfee:setVfee.value,mfee:setMfee.value,about:setAbout.value,note:setNote.value};
+ save();alert('সেটিংস সংরক্ষণ হইছে হুজুর');page('home');
+}
+function page(id){
+ document.getElementById('home').style.display=id=='home'?'block':'none';
+ ['vorti','hajira','fee','hifz','roshid','admin','doc','settings'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!=id));
+ window.scrollTo(0,0);
+}
+function receiptMake(type,name,details,tk){
+ if(!name||!tk)return alert('নাম ও টাকা লিখুন');tk=+tk;D.no++;
+ let r={no:D.no,d:today(),type:type,name:name,details:details,tk:tk};D.receipts.push(r);
+ if(type=='মাসিক ফি')D.fee+=tk;if(type=='দান')D.dan+=tk;
+ if(type=='ভর্তি ফি')D.ay+=tk;if(type=='শিক্ষক বেতন'){D.salary+=tk;D.bay+=tk}
+ D.list.push({d:today(),name:type+': '+name+' '+details,tk:tk,type:type=='শিক্ষক বেতন'?'ব্যয়':'আয়'});
+ save();printReceipt(r);
+}
+function printReceipt(r){
+ let s=D.set,p=document.getElementById('printArea');p.classList.remove('hide');
+ p.innerHTML='<div style="border:3px double #0a6b2d;padding:24px;text-align:center">'
+ +'<div style="font-size:36px">🕌</div><h2>'+s.name+' মাদ্রাসা</h2>'
+ +'<p>কওমী ও এতিমখানা মাদ্রাসা<br>'+s.addr+'<br>মোবাইল: '+s.mobile+'</p>'
+ +'<h3 style="background:#0a6b2d;color:#fff;padding:9px">'+r.type+' রশিদ</h3>'
+ +'<p>রশিদ নং: <b>'+r.no+'</b> | তারিখ: '+r.d+'</p>'
+ +'<p style="text-align:left;font-size:18px;line-height:1.9">নাম: <b>'+r.name+'</b><br>বিবরণ: '+r.details+'<br>টাকার পরিমাণ: <b>'+r.tk+' টাকা</b></p>'
+ +'<p>'+s.note+'</p><p style="text-align:right">স্বাক্ষর<br>....................</p></div>'
+ +'<button class="btn" onclick="window.print()">🖨️ PDF সেভ / প্রিন্ট করুন</button>';
+ p.scrollIntoView();
+}
+function addStudent(){
+ if(!sname.value)return alert('ছাত্রের নাম লিখুন');
+ D.s.push({name:sname.value,f:fname.value,m:mname.value,mob:mobile.value,nid:nid.value,gram:gram.value,b:bibhag.value,e:etim.value});
+ save();
+ if(vfee.value)receiptMake('ভর্তি ফি',sname.value,'ভর্তি ফি, বিভাগ: '+bibhag.value,vfee.value);
+ else alert('ভর্তি সংরক্ষণ হইছে');
+}
+function record(name,type){D.list.push({d:today(),name:name,tk:0,type:type});save();alert('সংরক্ষণ হইছে')}
+function aybay(){if(!ayTk.value)return alert('টাকা লিখুন');let a=ayType.value=='ay';if(a)D.ay+=+ayTk.value;else D.bay+=+ayTk.value;D.list.push({d:today(),name:ayName.value,tk:+ayTk.value,type:a?'আয়':'ব্যয়'});save();alert('যোগ হইছে')}
+function addDoc(){
+ let f=docFile.files[0];if(!f)return alert('ফাইল বাছুন');
+ let r=new FileReader();
+ r.onload=function(){D.docs.push({name:docName.value||f.name,data:r.result,d:today()});save();alert('ডকুমেন্ট সংরক্ষণ হইছে')};
+ r.readAsDataURL(f);
+}
+function delS(i){if(confirm('ডিলেট করবেন?')){D.s.splice(i,1);save()}}
+function delR(i){if(confirm('রশিদ ডিলেট করবেন?')){D.receipts.splice(i,1);save()}}
+function delDoc(i){if(confirm('ডিলেট করবেন?')){D.docs.splice(i,1);save()}}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='madrasa-backup.json';a.click()}
+function restore(inp){let r=new FileReader();r.onload=function(){D=JSON.parse(r.result);save();alert('ব্যাকআপ ফিরে আসছে')};r.readAsText(inp.files[0])}
+function report(){let p=document.getElementById('printArea');p.classList.remove('hide');p.innerHTML='<h2>হিসাব রিপোর্ট</h2>'+ltable.outerHTML+'<button class="btn" onclick="window.print()">PDF প্রিন্ট</button>';p.scrollIntoView()}
 function show(){
- hisab.innerHTML='মোট ছাত্র: '+data.chatro.length+' জন<br>মাসিক ফি: '+data.fee+' টাকা<br>গোরাবা দান: '+data.dan+' টাকা<br>মোট আয়: '+(data.ay+data.fee+data.dan)+' টাকা<br>মোট ব্যয়: '+data.bay+' টাকা<br><b>ব্যালেন্স: '+(data.ay+data.fee+data.dan-data.bay)+' টাকা</b>';
- chatroList.innerHTML=data.chatro.map(x=>'<p>'+x+'</p>').join('');
- list.innerHTML=data.list.map(x=>'<p>'+x+'</p>').join('');
+ totalS.innerText=D.s.length;totalE.innerText=D.s.filter(x=>x.e!='সাধারণ').length;totalR.innerText=D.receipts.length;
+ let ay=D.ay+D.fee+D.dan;
+ hisab.innerHTML='<div class="box"><b>'+ay+'৳</b><br>মোট আয়</div><div class="box"><b>'+D.bay+'৳</b><br>মোট ব্যয়</div><div class="box"><b>'+D.fee+'৳</b><br>মাসিক ফি</div><div class="box"><b>'+(ay-D.bay)+'৳</b><br>ব্যালেন্স</div>';
+ let q=search.value||'';
+ stable.innerHTML='<tr><th>নাম</th><th>পিতা</th><th>মোবাইল</th><th>বিভাগ</th><th>ধরন</th><th>ডিলেট</th></tr>'+
+ D.s.map((x,i)=>({x:x,i:i})).filter(o=>o.x.name.includes(q)||o.x.mob.includes(q)).map(o=>'<tr><td>'+o.x.name+'</td><td>'+o.x.f+'</td><td>'+o.x.mob+'</td><td>'+o.x.b+'</td><td>'+o.x.e+'</td><td><button class="small red" onclick="delS('+o.i+')">ডিলেট</button></td></tr>').join('');
+ let rq=rSearch.value||'',rt=rType.value;
+ rtable.innerHTML='<tr><th>নং</th><th>তারিখ</th><th>প্রকার</th><th>নাম</th><th>বিবরণ</th><th>টাকা</th><th>PDF</th><th>ডিলেট</th></tr>'+
+ D.receipts.map((x,i)=>({x:x,i:i})).reverse().filter(o=>(!rt||o.x.type==rt)&&(o.x.name.includes(rq)||o.x.details.includes(rq)||String(o.x.no).includes(rq)))
+ .map(o=>'<tr><td>'+o.x.no+'</td><td>'+o.x.d+'</td><td>'+o.x.type+'</td><td>'+o.x.name+'</td><td>'+o.x.details+'</td><td>'+o.x.tk+'৳</td><td><button class="small blue" onclick="printReceipt(D.receipts['+o.i+'])">PDF</button></td><td><button class="small red" onclick="delR('+o.i+')">ডিলেট</button></td></tr>').join('');
+ ltable.innerHTML='<tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th>টাকা</th></tr>'+
+ D.list.slice().reverse().map(x=>'<tr><td>'+x.d+'</td><td>'+x.name+'</td><td>'+x.type+'</td><td>'+x.tk+'৳</td></tr>').join('');
+ docList.innerHTML=D.docs.map((x,i)=>'<p>'+x.d+' - '+x.name+' <a href="'+x.data+'" download="'+x.name+'"><button class="small blue">ডাউনলোড</button></a> <button class="small red" onclick="delDoc('+i+')">ডিলেট</button></p>').join('');
 }
-show();
-</script>
-</body>
-</html>
+applySet();show();
+</script></body></html>
+হুজুর, এখন এইভাবে বসান:
+*১.* `bayazid515/my-first-project` এ চাপ দেন
+*২.* `index.html` এ চাপ দেন
+*৩.* ডান দিকে *✏️ পেন্সিলে* চাপ দেন
+*৪.* *Ctrl+A* তারপর *Delete*
+*৫.* এই কোডটা বসিয়ে *Commit changes*
+
+বসানো হইলে ছবি দেন।
