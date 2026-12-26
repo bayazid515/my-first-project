@@ -2,6 +2,8 @@
 <html lang="bn"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>বড়াইল আল-জামিয়াতুল কুরআনিয়া মাদ্রাসা</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#064d20">
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;margin:0;background:#eef7ee;color:#123}
 .top{background:linear-gradient(90deg,#053d1a,#0a6b2d);color:#fff;text-align:center;padding:11px}.top a{color:#ffd54f;font-weight:bold;text-decoration:none}
@@ -30,7 +32,6 @@ input,select{width:100%;padding:14px;margin:6px 0;border:1px solid #bbb;border-r
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #ddd;padding:8px}.scroll{overflow:auto}
 .small{width:auto;padding:7px 10px;border-radius:8px}.blue{background:#1565c0;color:#fff;border:0}.red{background:#c62828;color:#fff;border:0}
 .photo{width:55px;height:55px;object-fit:cover;border-radius:50%}
-.req{color:#c62828;font-weight:bold}
 footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:1.8}footer a{color:#ffd54f}
 @media(max-width:750px){.hero h1{font-size:27px}.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.menuBoxes{grid-template-columns:repeat(2,1fr)}}
 @media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;top:0;left:0;width:100%}}
@@ -53,8 +54,9 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 <p id="aboutText">দ্বীনি শিক্ষা, কুরআনের আলো ও সুন্দর চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।</p>
 <p><b>ভর্তি ফি: <span id="showVfee">-</span> টাকা | মাসিক ফি: <span id="showMfee">-</span> টাকা</b></p>
 <a class="call" id="callBtn" href="tel:01818698977">📞 কল করুন</a>
-<a class="call wa" id="waBtn" href="https://wa.me/8801818698977" target="_blank">💬 WhatsApp</a><br>
-<img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=900">
+<a class="call wa" id="waBtn" href="https://wa.me/8801818698977" target="_blank">💬 WhatsApp</a>
+<button class="call" id="installBtn" style="display:none;border:0" onclick="installApp()">📱 মোবাইলে App ইনস্টল করুন</button><br>
+<img id="madrasaPhoto" src="https://images.unsplash.com/photo-1564769625905-50e93615e769?w=900">
 <div class="quote">“কুরআনই আমাদের জীবনের আলো, দ্বীনই আমাদের পথের দিশা।”</div>
 </section>
 <main><h2>দ্রুত সেবা</h2>
@@ -79,6 +81,7 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 
 <main>
 <section id="settings" class="panel hide"><h2>⚙️ Custom সেটিংস</h2>
+<label>মাদ্রাসার ছবি হোমপেজের জন্য (Optional)<input id="setPhoto" type="file" accept="image/*"></label>
 <label>মাদ্রাসার নাম<input id="setName"></label><label>ঠিকানা<input id="setAddr"></label>
 <label>মোবাইল<input id="setMobile"></label><label>ভর্তি ফি<input id="setVfee" type="number"></label>
 <label>মাসিক ফি<input id="setMfee" type="number"></label><label>সম্পর্কে লেখা<input id="setAbout"></label>
@@ -86,17 +89,15 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 <button class="btn" onclick="saveSettings()">✅ সেটিংস সংরক্ষণ</button></section>
 
 <section id="vorti" class="panel hide"><h2>🎓 অনলাইন ভর্তি</h2>
-<p class="req">* ছবি এবং এনআইডি / জন্ম নিবন্ধনের PDF বা ছবি বাধ্যতামূলক</p>
-<label>ছাত্রের ছবি <span class="req">*</span><input id="sPhoto" type="file" accept="image/*"></label>
-<input id="sname" placeholder="ছাত্রের নাম (কার্ড অনুযায়ী) *">
-<input id="fname" placeholder="পিতার নাম (কার্ড অনুযায়ী)">
-<input id="mname" placeholder="মাতার নাম (কার্ড অনুযায়ী)">
-<input id="dob" placeholder="জন্ম তারিখ">
-<input id="mobile" placeholder="মোবাইল নাম্বার">
-<label>কোন ডকুমেন্ট অনুযায়ী ভর্তি <span class="req">*</span>
-<select id="docType"><option value="">বাছুন</option><option>জন্ম নিবন্ধন</option><option>এনআইডি কার্ড</option></select></label>
-<input id="nid" placeholder="জন্ম নিবন্ধন / এনআইডি নাম্বার *">
-<label>জন্ম নিবন্ধন / এনআইডির PDF বা ছবি <span class="req">*</span>
+<p>ছবি ও ডকুমেন্ট Optional, থাকলে দিবেন হুজুর</p>
+<label>ছাত্রের ছবি (Optional)<input id="sPhoto" type="file" accept="image/*"></label>
+<input id="sname" placeholder="ছাত্রের নাম *">
+<input id="fname" placeholder="পিতার নাম"><input id="mname" placeholder="মাতার নাম">
+<input id="dob" placeholder="জন্ম তারিখ"><input id="mobile" placeholder="মোবাইল নাম্বার">
+<label>ডকুমেন্টের ধরন (Optional)
+<select id="docType"><option value="">বাছুন / না থাকলে খালি রাখুন</option><option>জন্ম নিবন্ধন</option><option>এনআইডি কার্ড</option></select></label>
+<input id="nid" placeholder="জন্ম নিবন্ধন / এনআইডি নাম্বার (Optional)">
+<label>জন্ম নিবন্ধন / এনআইডির PDF বা ছবি (Optional)
 <input id="sDoc" type="file" accept=".pdf,image/*"></label>
 <input id="gram" placeholder="গ্রাম, ইউনিয়ন, উপজেলা, জেলা">
 <select id="bibhag"><option>নূরানী</option><option>নাযেরা</option><option>হিফজ</option><option>কিতাব বিভাগ</option></select>
@@ -114,27 +115,19 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 <section id="fee" class="panel hide">
 <h2>🧾 মাসিক ফি রশিদ</h2>
 <input id="feeName" placeholder="ছাত্রের নাম">
-<label>মাস সিলেক্ট করুন
-<select id="feeMonth">
-<option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option>
-<option>মে</option><option>জুন</option><option>জুলাই</option><option>আগস্ট</option>
-<option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option>
-<option value="custom">Custom মাস লিখবো</option>
-</select></label>
-<input id="feeMonthCustom" placeholder="Custom মাসের নাম, থাকলে লিখুন">
-<input id="feeYear" type="number" placeholder="সাল, যেমন 2026">
-<input id="feeTk" type="number" placeholder="টাকা">
+<label>মাস সিলেক্ট করুন<select id="feeMonth">
+<option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option><option>মে</option><option>জুন</option>
+<option>জুলাই</option><option>আগস্ট</option><option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option>
+<option value="custom">Custom মাস লিখবো</option></select></label>
+<input id="feeMonthCustom" placeholder="Custom মাসের নাম">
+<input id="feeYear" type="number" placeholder="সাল"><input id="feeTk" type="number" placeholder="টাকা">
 <button class="btn" onclick="feeReceipt()">ফি রশিদ সংরক্ষণ PDF</button>
-<h2>📅 মাস অনুযায়ী ফি হিসাব</h2>
-<div class="scroll"><table id="monthTable"></table></div>
-
+<h2>📅 মাস অনুযায়ী ফি হিসাব</h2><div class="scroll"><table id="monthTable"></table></div>
 <h2>👨‍🏫 শিক্ষক বেতন রশিদ</h2>
 <input id="tName" placeholder="শিক্ষকের নাম">
 <select id="tMonth"><option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option><option>মে</option><option>জুন</option><option>জুলাই</option><option>আগস্ট</option><option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option></select>
-<input id="tYear" type="number" placeholder="সাল">
-<input id="tTk" type="number" placeholder="বেতনের টাকা">
+<input id="tYear" type="number" placeholder="সাল"><input id="tTk" type="number" placeholder="বেতনের টাকা">
 <button class="btn" onclick="receiptMake('শিক্ষক বেতন',tName.value,'বেতন '+tMonth.value+' '+(tYear.value||''),tTk.value,tMonth.value+' '+(tYear.value||''))">বেতন রশিদ সংরক্ষণ PDF</button>
-
 <h2>🤲 দান সদকাহ রশিদ</h2>
 <input id="danName" placeholder="দাতার নাম">
 <select id="danType"><option>গোরাবা</option><option>সদকাহ</option><option>যাকাত</option><option>লিল্লাহ</option><option>এতিম ফান্ড</option></select>
@@ -165,10 +158,8 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 <div class="scroll"><table id="ltable"></table></div></section>
 
 <section id="doc" class="panel hide"><h2>📄 PDF ডকুমেন্ট সংরক্ষণ</h2>
-<input id="docName" placeholder="ডকুমেন্টের নাম">
-<input id="docFile" type="file" accept=".pdf,image/*">
-<button class="btn" onclick="addDoc()">ডকুমেন্ট সংরক্ষণ</button>
-<div id="docList"></div></section>
+<input id="docName" placeholder="ডকুমেন্টের নাম"><input id="docFile" type="file" accept=".pdf,image/*">
+<button class="btn" onclick="addDoc()">ডকুমেন্ট সংরক্ষণ</button><div id="docList"></div></section>
 
 <div id="printArea" class="panel hide"></div>
 </main>
@@ -178,8 +169,13 @@ footer{background:#053d1a;color:#fff;text-align:center;padding:22px;line-height:
 📞 <a class="mobileText" href="tel:01818698977">01818698977</a></footer>
 
 <script>
-let D=JSON.parse(localStorage.getItem('madrasaCustom')||'{"s":[],"list":[],"receipts":[],"docs":[],"fee":0,"dan":0,"ay":0,"bay":0,"salary":0,"no":1000,"set":{"name":"বড়াইল আল-জামিয়াতুল কুরআনিয়া","addr":"বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ","mobile":"01818698977","vfee":"","mfee":"","about":"দ্বীনি শিক্ষা, কুরআনের আলো ও সুন্দর চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।","note":"জাযাকুমুল্লাহু খাইরান"}}');
-function save(){try{localStorage.setItem('madrasaCustom',JSON.stringify(D))}catch(e){alert('জায়গা শেষ, ছোট ছবি/PDF দিন')}applySet();show()}
+let D=JSON.parse(localStorage.getItem('madrasaCustom')||'{"s":[],"list":[],"receipts":[],"docs":[],"fee":0,"dan":0,"ay":0,"bay":0,"salary":0,"no":1000,"set":{"name":"বড়াইল আল-জামিয়াতুল কুরআনিয়া","addr":"বড়াইল উলুহাটি, নান্দাইল, ময়মনসিংহ","mobile":"01818698977","vfee":"","mfee":"","about":"দ্বীনি শিক্ষা, কুরআনের আলো ও সুন্দর চরিত্র গঠনে আমরা প্রতিশ্রুতিবদ্ধ।","note":"জাযাকুমুল্লাহু খাইরান","photo":""}}');
+if(!D.set.photo)D.set.photo='';
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-block'});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('মোবাইলের Chrome মেনু থেকে Install app / Add to Home screen চাপুন হুজুর')}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
+function save(){try{localStorage.setItem('madrasaCustom',JSON.stringify(D))}catch(e){alert('জায়গা শেষ, ছোট ছবি দিন')}applySet();show()}
 function today(){return new Date().toLocaleDateString('bn-BD')}
 function net(){document.getElementById('net').innerText=navigator.onLine?'🟢 অনলাইন':'🔴 অফলাইন'}
 addEventListener('online',net);addEventListener('offline',net);net();
@@ -193,18 +189,21 @@ function applySet(){
  topMobile.innerText=s.mobile;topMobile.href='tel:'+s.mobile;
  callBtn.href='tel:'+s.mobile;waBtn.href='https://wa.me/88'+s.mobile;
  aboutText.innerText=s.about;showVfee.innerText=s.vfee||'-';showMfee.innerText=s.mfee||'-';
+ if(s.photo)madrasaPhoto.src=s.photo;
  setName.value=s.name;setAddr.value=s.addr;setMobile.value=s.mobile;
  setVfee.value=s.vfee;setMfee.value=s.mfee;setAbout.value=s.about;setNote.value=s.note;
  if(!vfee.value)vfee.value=s.vfee;if(!feeTk.value)feeTk.value=s.mfee;
 }
-function saveSettings(){D.set={name:setName.value,addr:setAddr.value,mobile:setMobile.value,vfee:setVfee.value,mfee:setMfee.value,about:setAbout.value,note:setNote.value};save();alert('সেটিংস সংরক্ষণ হইছে');page('home')}
-function page(id){document.getElementById('home').style.display=id=='home'?'block':'none';['vorti','hajira','fee','hifz','roshid','admin','doc','settings'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!=id));window.scrollTo(0,0)}
-function feeReceipt(){
- let m=feeMonth.value=='custom'?feeMonthCustom.value:feeMonth.value;
- if(!m)return alert('মাসের নাম লিখুন');
- let month=m+' '+(feeYear.value||'');
- receiptMake('মাসিক ফি',feeName.value,'মাসিক ফি '+month,feeTk.value,month);
+function readFile(file,cb){if(!file)return cb('');let r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(file)}
+function saveSettings(){
+ readFile(setPhoto.files[0],function(photo){
+  let old=D.set.photo;
+  D.set={name:setName.value,addr:setAddr.value,mobile:setMobile.value,vfee:setVfee.value,mfee:setMfee.value,about:setAbout.value,note:setNote.value,photo:photo||old};
+  save();alert('সেটিংস সংরক্ষণ হইছে হুজুর');page('home');
+ });
 }
+function page(id){document.getElementById('home').style.display=id=='home'?'block':'none';['vorti','hajira','fee','hifz','roshid','admin','doc','settings'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!=id));window.scrollTo(0,0)}
+function feeReceipt(){let m=feeMonth.value=='custom'?feeMonthCustom.value:feeMonth.value;if(!m)return alert('মাসের নাম লিখুন');let month=m+' '+(feeYear.value||'');receiptMake('মাসিক ফি',feeName.value,'মাসিক ফি '+month,feeTk.value,month)}
 function receiptMake(type,name,details,tk,month){
  if(!name||!tk)return alert('নাম ও টাকা লিখুন');tk=+tk;D.no++;
  let r={};r.no=D.no;r.d=today();r.type=type;r.name=name;r.details=details;r.tk=tk;r.month=month||'';D.receipts.push(r);
@@ -222,21 +221,15 @@ function printReceipt(r){
  +'<p>রশিদ নং: <b>'+r.no+'</b> | তারিখ: '+r.d+(r.month?' | মাস: <b>'+r.month+'</b>':'')+'</p>'
  +'<p style="text-align:left;font-size:18px;line-height:1.9">নাম: <b>'+r.name+'</b><br>বিবরণ: '+r.details+'<br>টাকার পরিমাণ: <b>'+r.tk+' টাকা</b></p>'
  +'<p>'+s.note+'</p><p style="text-align:right">স্বাক্ষর<br>....................</p></div>'
- +'<button class="btn" onclick="window.print()">🖨️ PDF সেভ / প্রিন্ট করুন</button>';
- p.scrollIntoView();
+ +'<button class="btn" onclick="window.print()">🖨️ PDF সেভ / প্রিন্ট করুন</button>';p.scrollIntoView();
 }
-function readFile(file,cb){let r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(file)}
 function addStudent(){
  if(!sname.value)return alert('ছাত্রের নাম লিখুন হুজুর');
- if(!sPhoto.files[0])return alert('ছাত্রের ছবি বাধ্যতামূলক হুজুর');
- if(!docType.value)return alert('জন্ম নিবন্ধন নাকি এনআইডি, বাছুন হুজুর');
- if(!nid.value)return alert('কার্ডের নাম্বার লিখুন হুজুর');
- if(!sDoc.files[0])return alert('জন্ম নিবন্ধন / এনআইডির PDF বা ছবি বাধ্যতামূলক হুজুর');
  readFile(sPhoto.files[0],function(photo){
   readFile(sDoc.files[0],function(docData){
    let o={};o.name=sname.value;o.f=fname.value;o.m=mname.value;o.dob=dob.value;o.mob=mobile.value;
    o.docType=docType.value;o.nid=nid.value;o.gram=gram.value;o.b=bibhag.value;o.e=etim.value;
-   o.photo=photo;o.docData=docData;o.docName=sDoc.files[0].name;
+   o.photo=photo;o.docData=docData;o.docName=sDoc.files[0]?sDoc.files[0].name:'';
    D.s.push(o);save();alert('ভর্তি সংরক্ষণ হইছে হুজুর');
    if(vfee.value)receiptMake('ভর্তি ফি',sname.value,'ভর্তি ফি, বিভাগ: '+bibhag.value,vfee.value,'');
   });
@@ -244,12 +237,10 @@ function addStudent(){
 }
 function printAdmission(i){
  let x=D.s[i],s=D.set,p=document.getElementById('printArea');p.classList.remove('hide');
- p.innerHTML='<div style="border:3px double #0a6b2d;padding:24px;text-align:center">'
- +'<h2>'+s.name+' মাদ্রাসা</h2><p>'+s.addr+' | মোবাইল: '+s.mobile+'</p><h3>ভর্তি ফরম</h3>'
+ p.innerHTML='<div style="border:3px double #0a6b2d;padding:24px;text-align:center"><h2>'+s.name+' মাদ্রাসা</h2><p>'+s.addr+' | '+s.mobile+'</p><h3>ভর্তি ফরম</h3>'
  +(x.photo?'<img src="'+x.photo+'" style="width:130px;height:130px;object-fit:cover;border-radius:12px">':'')
- +'<p style="text-align:left;font-size:18px;line-height:1.9">নাম: <b>'+x.name+'</b><br>পিতা: '+x.f+'<br>মাতা: '+x.m+'<br>জন্ম তারিখ: '+(x.dob||'')+'<br>মোবাইল: '+x.mob+'<br>'+x.docType+' নং: <b>'+x.nid+'</b><br>ঠিকানা: '+x.gram+'<br>বিভাগ: '+x.b+' | ধরন: '+x.e+'</p></div>'
- +'<button class="btn" onclick="window.print()">🖨️ ভর্তি ফরম PDF</button>';
- p.scrollIntoView();
+ +'<p style="text-align:left;font-size:18px;line-height:1.9">নাম: <b>'+x.name+'</b><br>পিতা: '+x.f+'<br>মাতা: '+x.m+'<br>জন্ম তারিখ: '+(x.dob||'')+'<br>মোবাইল: '+x.mob+'<br>'+(x.docType||'ডকুমেন্ট')+' নং: '+(x.nid||'')+'<br>ঠিকানা: '+x.gram+'<br>বিভাগ: '+x.b+' | ধরন: '+x.e+'</p></div>'
+ +'<button class="btn" onclick="window.print()">🖨️ ভর্তি ফরম PDF</button>';p.scrollIntoView();
 }
 function record(name,type){let o={};o.d=today();o.name=name;o.tk=0;o.type=type;D.list.push(o);save();alert('সংরক্ষণ হইছে')}
 function aybay(){if(!ayTk.value)return alert('টাকা লিখুন');let a=ayType.value=='ay';if(a)D.ay+=+ayTk.value;else D.bay+=+ayTk.value;let o={};o.d=today();o.name=ayName.value;o.tk=+ayTk.value;o.type=a?'আয়':'ব্যয়';D.list.push(o);save();alert('যোগ হইছে')}
@@ -261,11 +252,9 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 function restore(inp){let r=new FileReader();r.onload=function(){D=JSON.parse(r.result);save();alert('ব্যাকআপ ফিরে আসছে')};r.readAsText(inp.files[0])}
 function report(){let p=document.getElementById('printArea');p.classList.remove('hide');p.innerHTML='<h2>হিসাব রিপোর্ট</h2>'+ltable.outerHTML+'<button class="btn" onclick="window.print()">PDF প্রিন্ট</button>';p.scrollIntoView()}
 function monthSummary(){
- let map={};
- D.receipts.filter(r=>r.type=='মাসিক ফি').forEach(r=>{let m=r.month||'মাস ছাড়া';if(!map[m])map[m]={tk:0,count:0};map[m].tk+=r.tk;map[m].count++});
+ let map={};D.receipts.filter(r=>r.type=='মাসিক ফি').forEach(r=>{let m=r.month||'মাস ছাড়া';if(!map[m])map[m]={tk:0,count:0};map[m].tk+=r.tk;map[m].count++});
  let html='<tr><th>মাস</th><th>রশিদ সংখ্যা</th><th>মোট ফি</th></tr>';
- Object.keys(map).forEach(m=>{html+='<tr><td>'+m+'</td><td>'+map[m].count+' টি</td><td>'+map[m].tk+'৳</td></tr>'});
- return html;
+ Object.keys(map).forEach(m=>{html+='<tr><td>'+m+'</td><td>'+map[m].count+' টি</td><td>'+map[m].tk+'৳</td></tr>'});return html;
 }
 function show(){
  totalS.innerText=D.s.length;totalE.innerText=D.s.filter(x=>x.e!='সাধারণ').length;totalR.innerText=D.receipts.length;
@@ -275,7 +264,7 @@ function show(){
  let q=search.value||'';
  stable.innerHTML='<tr><th>ছবি</th><th>নাম</th><th>পিতা</th><th>মোবাইল</th><th>ডকুমেন্ট</th><th>বিভাগ</th><th>ফরম</th><th>ডিলেট</th></tr>'+
  D.s.map((x,i)=>({x:x,i:i})).filter(o=>o.x.name.includes(q)||o.x.mob.includes(q)||(o.x.nid||'').includes(q))
- .map(o=>'<tr><td>'+(o.x.photo?'<img class="photo" src="'+o.x.photo+'">':'')+'</td><td>'+o.x.name+'</td><td>'+o.x.f+'</td><td>'+o.x.mob+'</td><td>'+(o.x.docType||'')+'<br>'+(o.x.nid||'')+(o.x.docData?'<br><a href="'+o.x.docData+'" download="'+(o.x.docName||'document')+'">ডকুমেন্ট ডাউনলোড</a>':'')+'</td><td>'+o.x.b+'</td><td><button class="small blue" onclick="printAdmission('+o.i+')">PDF</button></td><td><button class="small red" onclick="delS('+o.i+')">ডিলেট</button></td></tr>').join('');
+ .map(o=>'<tr><td>'+(o.x.photo?'<img class="photo" src="'+o.x.photo+'">':'')+'</td><td>'+o.x.name+'</td><td>'+o.x.f+'</td><td>'+o.x.mob+'</td><td>'+(o.x.docType||'')+'<br>'+(o.x.nid||'')+(o.x.docData?'<br><a href="'+o.x.docData+'" download="'+(o.x.docName||'document')+'">ডাউনলোড</a>':'')+'</td><td>'+o.x.b+'</td><td><button class="small blue" onclick="printAdmission('+o.i+')">PDF</button></td><td><button class="small red" onclick="delS('+o.i+')">ডিলেট</button></td></tr>').join('');
  let rq=rSearch.value||'',rt=rType.value;
  rtable.innerHTML='<tr><th>নং</th><th>তারিখ</th><th>প্রকার</th><th>নাম</th><th>মাস</th><th>বিবরণ</th><th>টাকা</th><th>PDF</th><th>ডিলেট</th></tr>'+
  D.receipts.map((x,i)=>({x:x,i:i})).reverse().filter(o=>(!rt||o.x.type==rt)&&(o.x.name.includes(rq)||o.x.details.includes(rq)||(o.x.month||'').includes(rq)||String(o.x.no).includes(rq)))
