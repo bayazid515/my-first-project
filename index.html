@@ -86,7 +86,8 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="field"><label>নতুন/পুরাতন</label><select id="newOld"><option></option><option>নতুন</option><option>পুরাতন</option></select></div>
 <div class="field"><label>আবাসিক/অনাবাসিক</label><select><option></option><option>আবাসিক</option><option>অনাবাসিক</option></select></div>
 <div class="field"><label>ছাত্রের ধরন</label><select><option></option><option>সাধারণ</option><option>এতিম</option><option>গরীব</option></select></div>
-<div class="field"><label>ভর্তি ফি জমা</label><select><option></option><option>হ্যাঁ</option><option>না</option></select></div>
+<div class="field"><label>রোল নং</label><input type="number"></div>
+<div class="field" style="grid-column:1/-1"><label>মাসিক বেতন</label><input type="number" placeholder="টাকা"></div>
 </div>
 <div class="photoBox">
 <label class="photo" for="photoFile"><span id="photoHint">ছাত্রের ছবি<br>এখানে চাপ দিন</span><img id="photoPreview" alt=""></label>
@@ -158,7 +159,7 @@ input[type=number]{-moz-appearance:textfield}}
 </div>
 
 <div class="col">
-<div class="section">৫। পরীক্ষার নম্বর</div>
+<div class="section" id="examTitle">৫। পরীক্ষার নম্বর</div>
 <div class="exam" id="examBox"></div>
 <div class="field" style="margin-top:6px"><label>পরীক্ষকের মন্তব্য</label><input placeholder="বাংলায় লিখুন"></div>
 <div class="sig" style="margin-top:6px"><div class="sign" data-sig></div>পরীক্ষকের স্বাক্ষর</div>
@@ -203,12 +204,12 @@ el('district').addEventListener('change',fillUpazila);
 fill(el('division'),Object.keys(ADDR));fillDistrict();
 function preview(input){var f=input.files&&input.files[0];if(!f)return;var img=el('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';el('photoHint').style.display='none'}
 function renderExam(){
- var j=el('jamat').value,old=el('newOld').value==='পুরাতন',list;
- if(j==='হিফজ'){list=['তেলাওয়াত','তাজবীদ','দোয়া','মাসায়েল']}
- else{list=['তেলাওয়াত','বাংলা','ইংরেজি','গণিত','দোয়া','মাসায়েল','তাজবীদ','হাদিস']}
- if(old)list.push('আখলাক');
+ var j=el('jamat').value,n=el('newOld').value;
+ el('examTitle').textContent='৫। '+(n==='পুরাতন'?'দ্বিতীয় সাময়িক পরীক্ষার নম্বর':n==='নতুন'?'ভর্তি পরীক্ষার নম্বর':'পরীক্ষার নম্বর');
+ var list=['তেলাওয়াত','তাজবীদ','দোয়া-মাসায়েল'];
+ if(j==='নূরানী'||j==='নাযেরা'){list=list.concat(['বাংলা','ইংরেজি','গণিত'])}
  var html='';
- list.forEach(function(s){html+='<div class="field"><label>'+s+'</label><input class="mark" type="number"></div>'});
+ list.forEach(function(s,i){html+='<div class="field"><label>'+(i+1)+'। '+s+'</label><input class="mark" type="number"></div>'});
  html+='<div class="field totalBox"><label>মোট নম্বর</label><input id="total" readonly></div>';
  el('examBox').innerHTML=html;
  document.querySelectorAll('.mark').forEach(function(i){i.addEventListener('input',function(){var t=0;document.querySelectorAll('.mark').forEach(function(m){t+=Number(m.value)||0});el('total').value=t||''})});
