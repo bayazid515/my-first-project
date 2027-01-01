@@ -20,12 +20,15 @@ h1{font-size:33px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
 .field{min-width:0;font-size:11.5px;display:flex;align-items:end;gap:4px}
 .field label{font-weight:bold;line-height:1.25;flex:0 0 auto}
 .field input,.field select{min-width:0;width:100%;height:17px;border:0;border-bottom:1px dotted #78867d;border-radius:0;background:transparent;padding:1px 2px;font:inherit;font-size:11.5px;outline:none}
-.section{background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:bold;padding:4px 8px;margin:7px 0 5px;border-radius:4px;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}
+.section{background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:bold;padding:4px 8px;margin:7px 0 5px;border-radius:4px;font-size:13px;display:flex;justify-content:space-between;gap:6px}
+.twoCol{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.col{min-width:0}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 15px}
+.fields1{display:grid;grid-template-columns:1fr;gap:5px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:0}
-.pair .field{display:block}.pair label{display:block;font-size:11px;margin-bottom:0}
+.pair .field{display:block}.pair label{display:block;font-size:11px}
 .en{font-family:Arial,sans-serif;color:#176b4b}
-.student{display:grid;grid-template-columns:minmax(0,1fr) 35mm;gap:9px}
+.studentTop{display:grid;grid-template-columns:minmax(0,1fr) 35mm;gap:8px}
 .photo{width:35mm;height:45mm;border:1.5px dashed #91a197;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#65756b;overflow:hidden;cursor:pointer;margin:0 auto}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
 .cap{text-align:center;font-size:10px;color:#68746c;margin-top:2px}
@@ -48,7 +51,7 @@ h1{font-size:33px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
  .sheet{width:100%;height:auto;padding:13px 11px}
  h1{font-size:23px}.sub{font-size:15.5px}
  .topgrid{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}
- .student{grid-template-columns:minmax(0,1fr) 35mm}
+ .twoCol{grid-template-columns:1fr}
  .signatures{gap:8px}.sig{font-size:10.5px}
 }
 @media print{body{background:#fff}.toolbar{display:none!important}.sheet{margin:0;padding:0;width:auto;height:284mm;box-shadow:none}
@@ -75,33 +78,41 @@ h1{font-size:33px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
 <div class="field"><label>জামাত / <span class="en">Class</span></label><input></div>
 </div>
 
-<div class="section"><span>১। ছাত্রের ব্যক্তিগত তথ্য</span><span>1. Student Information</span></div>
-<div class="student"><div class="fields">
-<div class="pair"><div class="field"><label>ছাত্রের নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Student Name (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>জন্ম তারিখ (বাংলা)</label><input placeholder="দিন/মাস/বছর"></div><div class="field"><label class="en">Date of Birth</label><input type="date"></div></div>
-<div class="pair"><div class="field"><label>জন্ম নিবন্ধন নং (বাংলা)</label><input></div><div class="field"><label class="en">Birth Registration No.</label><input></div></div>
-<div class="pair"><div class="field"><label>আইডি কার্ড নং (বাংলা)</label><input></div><div class="field"><label class="en">ID Card No.</label><input></div></div>
-<div class="pair"><div class="field"><label>বয়স (বাংলা)</label><input></div><div class="field"><label class="en">Age (English)</label><input></div></div>
-<div class="field"><label>রক্তের গ্রুপ / <span class="en">Blood Group</span></label><select><option></option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
-<div class="field"><label>মোবাইল / <span class="en">Mobile</span></label><input type="tel"></div>
+<div class="twoCol">
+<div class="col">
+<div class="section"><span>১। ছাত্রের তথ্য</span><span>1. Student</span></div>
+<div class="studentTop"><div class="fields1">
+<div class="pair"><div class="field"><label>নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>জন্ম তারিখ</label><input placeholder="দিন/মাস/বছর"></div><div class="field"><label class="en">Date of Birth</label><input type="date"></div></div>
+<div class="pair"><div class="field"><label>জন্ম নিবন্ধন নং</label><input></div><div class="field"><label class="en">Birth Reg. No.</label><input></div></div>
+<div class="pair"><div class="field"><label>আইডি কার্ড নং</label><input></div><div class="field"><label class="en">ID Card No.</label><input></div></div>
+<div class="pair"><div class="field"><label>বয়স</label><input></div><div class="field"><label class="en">Age</label><input></div></div>
 </div>
 <div>
 <label class="photo" for="photoFile"><span id="photoHint">ছাত্রের ছবি<br>Student Photo<br>এখানে চাপ দিন</span><img id="photoPreview" alt=""></label>
 <div class="cap">পাসপোর্ট সাইজ / Passport Size</div>
 <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="preview(this)">
-<div class="sig" style="margin-top:5px"><div class="sign smallSign" data-sig></div>ছাত্রের স্বাক্ষর <small>/ Student</small></div>
 </div></div>
+<div class="fields1" style="margin-top:5px">
+<div class="field"><label>রক্তের গ্রুপ / <span class="en">Blood Group</span></label><select><option></option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+<div class="field"><label>মোবাইল / <span class="en">Mobile</span></label><input type="tel"></div>
+</div>
+<div class="sig" style="width:150px;margin:6px 0 0 auto"><div class="sign smallSign" data-sig></div>ছাত্রের স্বাক্ষর <small>/ Student</small></div>
+</div>
 
-<div class="section"><span>২। পিতা-মাতা ও অভিভাবকের তথ্য</span><span>2. Parents &amp; Guardian</span></div>
-<div class="fields">
-<div class="pair"><div class="field"><label>পিতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Name (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>পিতার পেশা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Occupation</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>মাতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Name (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>মাতার পেশা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Occupation</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>অভিভাবকের নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Guardian's Name (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>সম্পর্ক (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Relationship (English)</label><input placeholder="Type in English"></div></div>
+<div class="col">
+<div class="section"><span>২। অভিভাবকের তথ্য</span><span>2. Guardian</span></div>
+<div class="fields1">
+<div class="pair"><div class="field"><label>পিতার নাম</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Name</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>পিতার পেশা</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Occupation</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>মাতার নাম</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Name</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>মাতার পেশা</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Occupation</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>অভিভাবকের নাম</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Guardian's Name</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>সম্পর্ক</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Relationship</label><input placeholder="Type in English"></div></div>
 <div class="field"><label>অভিভাবকের মোবাইল / <span class="en">Guardian Mobile</span></label><input type="tel"></div>
-<div class="pair"><div class="field"><label>অভিভাবকের NID (বাংলা)</label><input></div><div class="field"><label class="en">Guardian NID</label><input></div></div>
+<div class="pair"><div class="field"><label>অভিভাবকের NID</label><input></div><div class="field"><label class="en">Guardian NID</label><input></div></div>
+</div>
+</div>
 </div>
 
 <div class="section"><span>৩। ঠিকানা</span><span>3. Address</span></div>
@@ -116,26 +127,27 @@ h1{font-size:33px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
 <div class="pair"><div class="field"><label>স্থায়ী ঠিকানা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Permanent Address (English)</label><input placeholder="Type in English"></div></div>
 </div>
 
-<div class="section"><span>৪। পূর্বের শিক্ষা</span><span>4. Previous Madrasa</span></div>
-<div class="fields">
-<div class="pair"><div class="field"><label>মাদ্রাসার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Madrasa Name (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>ঠিকানা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Address (English)</label><input placeholder="Type in English"></div></div>
-<div class="pair"><div class="field"><label>সর্বশেষ জামাত (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Last Class (English)</label><input placeholder="Type in English"></div></div>
+<div class="twoCol">
+<div class="col">
+<div class="section"><span>৪। পূর্বের শিক্ষা</span><span>4. Previous</span></div>
+<div class="fields1">
+<div class="pair"><div class="field"><label>মাদ্রাসার নাম</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Madrasa Name</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>ঠিকানা</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Address</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>সর্বশেষ জামাত</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Last Class</label><input placeholder="Type in English"></div></div>
 <div class="field"><label>ছাড়পত্র / <span class="en">Certificate</span></label><select><option></option><option>আছে / Yes</option><option>নেই / No</option></select></div>
 </div>
-
-<div class="section"><span>৫। ভর্তি পরীক্ষার নম্বর</span><span>5. Admission Test Marks</span></div>
-<div class="examWrap">
+</div>
+<div class="col">
+<div class="section"><span>৫। পরীক্ষার নম্বর</span><span>5. Marks</span></div>
 <div class="exam">
 <div class="field"><label>১। নূরানী <small>/ Noorani</small></label><input class="mark" type="number"></div>
 <div class="field"><label>২। নাযেরা <small>/ Nazera</small></label><input class="mark" type="number"></div>
 <div class="field"><label>৩। হিফজ <small>/ Hifz</small></label><input class="mark" type="number"></div>
 <div class="field"><label>মোট নম্বর <small>/ Total</small></label><input id="total" readonly></div>
 </div>
-<div>
-<div class="field"><label>পরীক্ষকের মন্তব্য:</label><input placeholder="বাংলায় লিখুন"></div>
-<div class="field" style="margin-top:8px"><label class="en">Examiner's Comment:</label><input placeholder="Type in English"></div>
-<div class="sig" style="width:165px;margin:10px 0 0 auto"><div class="sign smallSign" data-sig></div>পরীক্ষকের স্বাক্ষর <small>/ Examiner</small></div>
+<div class="field" style="margin-top:6px"><label>পরীক্ষকের মন্তব্য:</label><input placeholder="বাংলায় লিখুন"></div>
+<div class="field" style="margin-top:5px"><label class="en">Examiner's Comment:</label><input placeholder="Type in English"></div>
+<div class="sig" style="width:160px;margin:6px 0 0 auto"><div class="sign smallSign" data-sig></div>পরীক্ষকের স্বাক্ষর <small>/ Examiner</small></div>
 </div>
 </div>
 
