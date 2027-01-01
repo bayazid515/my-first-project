@@ -22,8 +22,9 @@ h1{font-size:38px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
 .field{min-width:0;font-size:12.5px;display:flex;align-items:end;gap:4px}
 .field label{font-weight:bold;line-height:1.3;flex:0 0 auto}
 .field input,.field select{min-width:0;width:100%;height:21px;border:0;border-bottom:1px dotted #78867d;border-radius:0;background:transparent;padding:1px 2px;font:inherit;font-size:12.5px;outline:none}
-.section{background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:bold;padding:5px 9px;margin:0 0 7px;border-radius:4px;font-size:14.5px}
+.section{background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:bold;padding:5px 9px;margin:0 0 7px;border-radius:4px;font-size:14.5px;white-space:nowrap}
 .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+.threeCol{display:grid;grid-template-columns:1.15fr 1fr .85fr;gap:13px;align-items:start}
 .col{min-width:0}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 15px}
 .fields1{display:grid;grid-template-columns:1fr;gap:8px}
@@ -35,12 +36,12 @@ h1{font-size:38px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
 .cap{font-size:9.5px;color:#68746c;margin-top:2px}
 .exam{display:grid;grid-template-columns:1fr;gap:6px}
 .exam .field{display:flex;align-items:center;border:1.5px solid #176b4b;border-radius:6px;padding:3px 9px}
-.exam label{flex:1;font-size:14.5px}
-.exam input{width:75px;flex:0 0 75px;height:25px;text-align:center;border:0;border-left:1px dashed #83958a;font-size:18px;font-weight:bold}
-.sig{text-align:center;font-size:12.5px;font-weight:bold;min-width:0}
-.sign{height:50px;border-bottom:1.5px solid #83958a;margin-bottom:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
-.sign img{max-width:100%;max-height:100%}.smallSign{height:38px}
-.signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.exam label{flex:1;font-size:14px}
+.exam input{width:62px;flex:0 0 62px;height:25px;text-align:center;border:0;border-left:1px dashed #83958a;font-size:18px;font-weight:bold}
+.sig{text-align:center;font-size:12px;font-weight:bold;min-width:0}
+.sign{height:34px;border-bottom:1.5px solid #83958a;margin-bottom:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.sign img{max-width:100%;max-height:100%}
+.signatures{display:grid;grid-template-columns:1fr;gap:7px}
 .version{text-align:right;font-size:9.5px;color:#9aa79e}
 #modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
 .mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
@@ -49,8 +50,7 @@ h1{font-size:38px;line-height:1.3;margin:0;white-space:nowrap;color:#176b4b}
  .sheet{width:100%;height:auto;padding:8px}.frame{padding:12px 10px;gap:14px}
  h1{font-size:23px}.sub{font-size:15.5px}.ename{font-size:11.5px}
  .topgrid{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}
- .twoCol{grid-template-columns:1fr}
- .signatures{gap:8px}.sig{font-size:10.5px}
+ .twoCol,.threeCol{grid-template-columns:1fr}
 }
 @media print{html,body{width:210mm;height:297mm;background:#fff}.toolbar{display:none!important}
 .sheet{margin:0;width:210mm;height:297mm;padding:6mm;box-shadow:none}
@@ -87,7 +87,7 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="section">১। ছাত্রের ব্যক্তিগত তথ্য</div>
 <div class="fields1">
 <div class="field"><label>ছাত্রের নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div>
-<div class="field"><label class="en">Student Name (English)</label><input placeholder="Type in English"></div>
+<div class="field"><label class="en">Student Name</label><input placeholder="Type in English"></div>
 <div class="field"><label>জন্ম তারিখ</label><input type="date"></div>
 <div class="field"><label>জন্ম নিবন্ধন নং</label><input></div>
 <div class="field"><label>আইডি কার্ড নং</label><input></div>
@@ -102,10 +102,10 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="guardianTop">
 <div class="fields1">
 <div class="field"><label>পিতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div>
-<div class="field"><label class="en">Father's Name (English)</label><input placeholder="Type in English"></div>
+<div class="field"><label class="en">Father's Name</label><input placeholder="Type in English"></div>
 <div class="field"><label>পিতার পেশা</label><select><option></option><option>কৃষক</option><option>ব্যবসায়ী</option><option>চাকরিজীবী</option><option>শিক্ষক</option><option>ইমাম/খতিব</option><option>দিনমজুর</option><option>প্রবাসী</option><option>অন্যান্য</option></select></div>
 <div class="field"><label>মাতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div>
-<div class="field"><label class="en">Mother's Name (English)</label><input placeholder="Type in English"></div>
+<div class="field"><label class="en">Mother's Name</label><input placeholder="Type in English"></div>
 <div class="field"><label>মাতার পেশা</label><select><option></option><option>গৃহিণী</option><option>শিক্ষিকা</option><option>চাকরিজীবী</option><option>ব্যবসায়ী</option><option>কৃষক</option><option>অন্যান্য</option></select></div>
 </div>
 <div class="photoBox">
@@ -137,7 +137,7 @@ input[type=number]{-moz-appearance:textfield}}
 </div>
 </div>
 
-<div class="twoCol">
+<div class="threeCol">
 <div class="col">
 <div class="section">৪। পূর্বের শিক্ষা</div>
 <div class="fields1">
@@ -147,8 +147,9 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="field"><label>ছাড়পত্র আছে কি</label><select><option></option><option>আছে</option><option>নেই</option></select></div>
 </div>
 </div>
+
 <div class="col">
-<div class="section">৫। ভর্তি পরীক্ষার নম্বর</div>
+<div class="section">৫। পরীক্ষার নম্বর</div>
 <div class="exam">
 <div class="field"><label>১। নূরানী</label><input class="mark" type="number"></div>
 <div class="field"><label>২। নাযেরা</label><input class="mark" type="number"></div>
@@ -156,11 +157,10 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="field"><label>মোট নম্বর</label><input id="total" readonly></div>
 </div>
 <div class="field" style="margin-top:7px"><label>পরীক্ষকের মন্তব্য</label><input placeholder="বাংলায় লিখুন"></div>
-<div class="sig" style="width:165px;margin:7px 0 0 auto"><div class="sign smallSign" data-sig></div>পরীক্ষকের স্বাক্ষর</div>
-</div>
+<div class="sig" style="margin-top:7px"><div class="sign" data-sig></div>পরীক্ষকের স্বাক্ষর</div>
 </div>
 
-<div>
+<div class="col">
 <div class="section">৬। স্বাক্ষর</div>
 <div class="signatures">
 <div class="sig"><div class="sign" data-sig></div>অভিভাবকের স্বাক্ষর</div>
@@ -168,8 +168,10 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="sig"><div class="sign" data-sig></div>ছাত্রের স্বাক্ষর</div>
 <div class="sig"><div class="sign" data-sig></div>মুহতামিমের স্বাক্ষর</div>
 </div>
-<div class="version">নতুন সংস্করণ</div>
 </div>
+</div>
+
+<div class="version">নতুন সংস্করণ</div>
 </div></main>
 
 <div id="modal"><div class="mbox"><b>স্বাক্ষর আঁকুন</b>
