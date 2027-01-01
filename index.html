@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ছাত্র ভর্তি ফরম / Student Admission Form</title>
@@ -6,10 +5,10 @@
 @page{size:A4;margin:8mm}
 *{box-sizing:border-box}
 body{margin:0;background:#eef2ef;color:#202923;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif}
-.toolbar{max-width:210mm;margin:10px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.toolbar{max-width:210mm;margin:10px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0 8px}
 button{border:0;border-radius:7px;padding:10px 16px;background:#176b4b;color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
 button.secondary{background:#52645a}
-.sheet{width:210mm;margin:0 auto 16px;background:#fff;padding:9mm;box-shadow:0 2px 16px #0002}
+.sheet{width:210mm;max-width:100%;margin:0 auto 16px;background:#fff;padding:9mm;box-shadow:0 2px 16px #0002;overflow:hidden}
 header{text-align:center;border-bottom:2px solid #176b4b;padding-bottom:6px;margin-bottom:6px}
 .bism{font-size:15px;color:#176b4b}
 h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
@@ -17,40 +16,58 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 .sub{font-size:15px;color:#9b7b2b;font-weight:700}
 .address{font-size:12.5px;color:#68746c}
 .pill{display:inline-block;background:#176b4b;color:#fff;border-radius:20px;padding:4px 24px;margin-top:5px;font-weight:700;font-size:15px}
-.section{display:flex;justify-content:space-between;background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:800;padding:5px 10px;margin:10px 0 6px;border-radius:4px;font-size:15px}
-.student{display:grid;grid-template-columns:1fr 30mm;gap:10px}
+.section{display:flex;justify-content:space-between;gap:8px;background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:800;padding:5px 10px;margin:10px 0 6px;border-radius:4px;font-size:15px}
+.student{display:grid;grid-template-columns:minmax(0,1fr) 30mm;gap:10px}
 .photo{height:35mm;border:1px solid #83958a;border-radius:5px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-size:11px;color:#68746c;cursor:pointer}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
 .cap{text-align:center;font-size:10px;color:#68746c;margin-top:2px}
-.field{display:grid;grid-template-columns:52mm 1fr 42mm;align-items:baseline;gap:7px;font-size:14.5px;padding:3.5px 0}
+.field{display:grid;grid-template-columns:52mm minmax(0,1fr) 42mm;align-items:baseline;gap:7px;font-size:14.5px;padding:3.5px 0}
 .field .bn{font-weight:700}
 .field .en{font-weight:600;color:#4c6254;text-align:right;font-size:13px}
 .field input,.field select{border:0;border-bottom:1px dotted #77847c;min-width:0;width:100%;padding:2px 3px;font:inherit;background:transparent;outline:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-.two .field{grid-template-columns:30mm 1fr 26mm;font-size:13.5px}
+.two .field{grid-template-columns:30mm minmax(0,1fr) 26mm;font-size:13.5px}
 .two .field .en{font-size:11.5px}
 .exam{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.markBox{border:1.5px solid #176b4b;border-radius:8px;text-align:center;padding:6px 3px}
+.markBox{border:1.5px solid #176b4b;border-radius:8px;text-align:center;padding:6px 3px;min-width:0}
 .markBox label{font-weight:700;font-size:15px;display:block}
 .markBox label small{display:block;font-size:11.5px;color:#68746c}
 .markBox input{width:100%;border:0;border-top:1px dashed #83958a;text-align:center;font-size:18px;font-weight:700;outline:none;background:transparent;margin-top:4px}
-.sig{text-align:center;font-size:12.5px;font-weight:700}
+.sig{text-align:center;font-size:12.5px;font-weight:700;min-width:0}
 .sig small{font-size:10.5px;color:#68746c;font-weight:500}
 .sign{height:13mm;border-bottom:1.5px solid #83958a;margin-bottom:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .sign img{max-width:100%;max-height:100%}
 .smallSign{height:10mm}
-.commentGrid{display:grid;grid-template-columns:1fr 42mm;gap:14px;align-items:end;margin-top:8px}
+.commentGrid{display:grid;grid-template-columns:minmax(0,1fr) 42mm;gap:14px;align-items:end;margin-top:8px}
 .signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
 .blank{height:14mm}
 #modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
 .mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
 #pad{width:100%;height:220px;border:1.5px solid #83958a;border-radius:8px;touch-action:none}
-@media(max-width:850px){.sheet{width:100%;padding:13px}h1{font-size:22px}.field{grid-template-columns:38mm 1fr 32mm;font-size:13px}.two{grid-template-columns:1fr}}
+@media(max-width:700px){
+ .sheet{padding:12px 10px}h1{font-size:21px}.ename{font-size:14px}.sub{font-size:12.5px}.address{font-size:11px}.pill{font-size:12.5px;padding:3px 14px}
+ .section{font-size:12.5px;padding:4px 7px}
+ .student{grid-template-columns:minmax(0,1fr) 24mm;gap:7px}
+ .photo{height:29mm;font-size:9.5px}.cap{font-size:8.5px}
+ .field{grid-template-columns:31mm minmax(0,1fr) 25mm;gap:4px;font-size:12px;padding:3px 0}
+ .field .en{font-size:10px}
+ .two{grid-template-columns:1fr}
+ .two .field{grid-template-columns:31mm minmax(0,1fr) 25mm;font-size:12px}
+ .two .field .en{font-size:10px}
+ .exam{gap:5px}.markBox label{font-size:12.5px}.markBox label small{font-size:9.5px}.markBox input{font-size:15px}
+ .commentGrid{grid-template-columns:minmax(0,1fr) 30mm;gap:8px}
+ .signatures{gap:8px}.sig{font-size:10.5px}.sig small{font-size:8.5px}
+}
 @media print{
  body{background:#fff}.toolbar{display:none!important}
- .sheet{margin:0;box-shadow:none;width:auto;padding:0}
+ .sheet{margin:0;box-shadow:none;width:auto;max-width:none;padding:0}
  .pill,.section{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .student{grid-template-columns:minmax(0,1fr) 30mm}
+ .field{grid-template-columns:52mm minmax(0,1fr) 42mm;font-size:14.5px}
+ .field .en{font-size:13px}
+ .two{grid-template-columns:1fr 1fr}
+ .two .field{grid-template-columns:30mm minmax(0,1fr) 26mm;font-size:13.5px}
+ .commentGrid{grid-template-columns:minmax(0,1fr) 42mm}
 }
 </style></head><body>
 <div class="toolbar">
@@ -74,12 +91,10 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 <div class="field"><span class="bn">ছাত্রের নাম (ইংরেজি):</span><input><span class="en">Name (English)</span></div>
 <div class="field"><span class="bn">পিতার নাম:</span><input><span class="en">Father's Name</span></div>
 <div class="field"><span class="bn">মাতার নাম:</span><input><span class="en">Mother's Name</span></div>
-<div class="two">
 <div class="field"><span class="bn">মোবাইল:</span><input type="tel"><span class="en">Mobile</span></div>
 <div class="field"><span class="bn">জামাত:</span><input><span class="en">Class</span></div>
-</div>
-<div class="field"><span class="bn">জন্ম নিবন্ধন নং (বাধ্যতামূলক নয়):</span><input><span class="en">Birth Reg. No. (Optional)</span></div>
-<div class="field"><span class="bn">আইডি কার্ড নং (বাধ্যতামূলক নয়):</span><input><span class="en">ID Card No. (Optional)</span></div>
+<div class="field"><span class="bn">জন্ম নিবন্ধন নম্বর:</span><input><span class="en">Birth Registration No.</span></div>
+<div class="field"><span class="bn">আইডি কার্ড নম্বর:</span><input><span class="en">ID Card No.</span></div>
 </div>
 <div>
 <label class="photo" for="photoFile"><span id="photoHint">ছবি / Photo<br>এখানে চাপ দিন<br>Tap here</span><img id="photoPreview" alt=""></label>
@@ -104,7 +119,7 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 <div class="field"><span class="bn">মাদ্রাসার নাম:</span><input><span class="en">Madrasa Name</span></div>
 <div class="field"><span class="bn">ঠিকানা:</span><input><span class="en">Address</span></div>
 <div class="field"><span class="bn">সর্বশেষ জামাত:</span><input><span class="en">Last Class</span></div>
-<div class="field"><span class="bn">ছাড়পত্র/সনদ:</span><select><option>নেই / No</option><option>আছে / Yes</option></select><span class="en">Certificate</span></div>
+<div class="field"><span class="bn">ছাড়পত্র/সনদ:</span><select><option>নেই</option><option>আছে</option></select><span class="en">Certificate</span></div>
 </div>
 
 <div class="section"><span>৪। ভর্তি পরীক্ষার নম্বর</span><span>4. Admission Test Marks</span></div>
@@ -138,22 +153,22 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 
 <script>
 var ADDR={
-'ময়মনসিংহ / Mymensingh':{'ময়মনসিংহ / Mymensingh':['নান্দাইল / Nandail','ময়মনসিংহ সদর / Sadar','ত্রিশাল / Trishal','ভালুকা / Bhaluka','গফরগাঁও / Gafargaon','ঈশ্বরগঞ্জ / Ishwarganj','ফুলপুর / Phulpur','হালুয়াঘাট / Haluaghat','ধোবাউড়া / Dhobaura','গৌরীপুর / Gouripur','মুক্তাগাছা / Muktagacha','ফুলবাড়ীয়া / Fulbaria','তারাকান্দা / Tarakanda'],'নেত্রকোণা / Netrokona':['নেত্রকোণা সদর / Sadar','কেন্দুয়া / Kendua','আটপাড়া / Atpara','মদন / Madan','মোহনগঞ্জ / Mohanganj','কলমাকান্দা / Kalmakanda','দুর্গাপুর / Durgapur','পূর্বধলা / Purbadhala'],'জামালপুর / Jamalpur':['জামালপুর সদর / Sadar','মেলান্দহ / Melandah','ইসলামপুর / Islampur','সরিষাবাড়ী / Sarishabari','মাদারগঞ্জ / Madarganj'],'শেরপুর / Sherpur':['শেরপুর সদর / Sadar','নালিতাবাড়ী / Nalitabari','নকলা / Nakla','ঝিনাইগাতী / Jhenaigati','শ্রীবরদী / Sreebardi']},
-'ঢাকা / Dhaka':{'ঢাকা / Dhaka':['ঢাকা সদর / Sadar','সাভার / Savar','ধামরাই / Dhamrai','কেরানীগঞ্জ / Keraniganj'],'কিশোরগঞ্জ / Kishoreganj':['কিশোরগঞ্জ সদর / Sadar','হোসেনপুর / Hossainpur','পাকুন্দিয়া / Pakundia','কটিয়াদী / Katiadi','বাজিতপুর / Bajitpur','ভৈরব / Bhairab','করিমগঞ্জ / Karimganj','তাড়াইল / Tarail'],'টাঙ্গাইল / Tangail':['টাঙ্গাইল সদর / Sadar','কালিহাতী / Kalihati','ঘাটাইল / Ghatail','মধুপুর / Madhupur','গোপালপুর / Gopalpur','মির্জাপুর / Mirzapur'],'গাজীপুর / Gazipur':['গাজীপুর সদর / Sadar','কালিয়াকৈর / Kaliakair','কাপাসিয়া / Kapasia','শ্রীপুর / Sreepur'],'নারায়ণগঞ্জ / Narayanganj':['নারায়ণগঞ্জ সদর / Sadar','আড়াইহাজার / Araihazar','রূপগঞ্জ / Rupganj','সোনারগাঁ / Sonargaon'],'নরসিংদী / Narsingdi':['নরসিংদী সদর / Sadar','পলাশ / Palash','শিবপুর / Shibpur','মনোহরদী / Monohardi','রায়পুরা / Raipura']},
-'সিলেট / Sylhet':{'সিলেট / Sylhet':['সিলেট সদর / Sadar','গোলাপগঞ্জ / Golapganj','বিয়ানীবাজার / Beanibazar','জকিগঞ্জ / Zakiganj','কানাইঘাট / Kanaighat','গোয়াইনঘাট / Gowainghat','বিশ্বনাথ / Bishwanath'],'মৌলভীবাজার / Moulvibazar':['মৌলভীবাজার সদর / Sadar','কুলাউড়া / Kulaura','শ্রীমঙ্গল / Sreemangal','বড়লেখা / Barlekha'],'হবিগঞ্জ / Habiganj':['হবিগঞ্জ সদর / Sadar','নবীগঞ্জ / Nabiganj','বাহুবল / Bahubal','চুনারুঘাট / Chunarughat','মাধবপুর / Madhabpur'],'সুনামগঞ্জ / Sunamganj':['সুনামগঞ্জ সদর / Sadar','ছাতক / Chhatak','জগন্নাথপুর / Jagannathpur','দিরাই / Derai']},
-'চট্টগ্রাম / Chattogram':{'চট্টগ্রাম / Chattogram':['চট্টগ্রাম সদর / Sadar','পটিয়া / Patiya','রাউজান / Raozan','হাটহাজারী / Hathazari','ফটিকছড়ি / Fatikchhari','সীতাকুণ্ড / Sitakunda'],'কুমিল্লা / Cumilla':['কুমিল্লা সদর / Sadar','দাউদকান্দি / Daudkandi','মুরাদনগর / Muradnagar','দেবীদ্বার / Debidwar','লাকসাম / Laksam'],'ব্রাহ্মণবাড়িয়া / Brahmanbaria':['ব্রাহ্মণবাড়িয়া সদর / Sadar','আশুগঞ্জ / Ashuganj','সরাইল / Sarail','নবীনগর / Nabinagar'],'নোয়াখালী / Noakhali':['নোয়াখালী সদর / Sadar','বেগমগঞ্জ / Begumganj','চাটখিল / Chatkhil','হাতিয়া / Hatiya']},
-'রাজশাহী / Rajshahi':{'রাজশাহী / Rajshahi':['রাজশাহী সদর / Sadar','পবা / Paba','গোদাগাড়ী / Godagari','বাগমারা / Bagmara'],'বগুড়া / Bogura':['বগুড়া সদর / Sadar','শেরপুর / Sherpur','ধুনট / Dhunat','শিবগঞ্জ / Shibganj'],'পাবনা / Pabna':['পাবনা সদর / Sadar','ঈশ্বরদী / Ishwardi','চাটমোহর / Chatmohar','সাঁথিয়া / Santhia'],'সিরাজগঞ্জ / Sirajganj':['সিরাজগঞ্জ সদর / Sadar','কাজিপুর / Kazipur','উল্লাপাড়া / Ullahpara','শাহজাদপুর / Shahjadpur']},
-'খুলনা / Khulna':{'খুলনা / Khulna':['খুলনা সদর / Sadar','দুমুরিয়া / Dumuria','ফুলতলা / Phultala','দাকোপ / Dacope'],'যশোর / Jashore':['যশোর সদর / Sadar','অভয়নগর / Abhaynagar','ঝিকরগাছা / Jhikargachha','মনিরামপুর / Manirampur'],'কুষ্টিয়া / Kushtia':['কুষ্টিয়া সদর / Sadar','কুমারখালী / Kumarkhali','মিরপুর / Mirpur','দৌলতপুর / Daulatpur']},
-'বরিশাল / Barishal':{'বরিশাল / Barishal':['বরিশাল সদর / Sadar','বাকেরগঞ্জ / Bakerganj','উজিরপুর / Wazirpur','গৌরনদী / Gournadi'],'পটুয়াখালী / Patuakhali':['পটুয়াখালী সদর / Sadar','বাউফল / Bauphal','কলাপাড়া / Kalapara'],'ভোলা / Bhola':['ভোলা সদর / Sadar','দৌলতখান / Daulatkhan','লালমোহন / Lalmohan','চরফ্যাশন / Char Fasson']},
-'রংপুর / Rangpur':{'রংপুর / Rangpur':['রংপুর সদর / Sadar','গঙ্গাচড়া / Gangachara','বদরগঞ্জ / Badarganj','মিঠাপুকুর / Mithapukur'],'দিনাজপুর / Dinajpur':['দিনাজপুর সদর / Sadar','বিরল / Biral','বীরগঞ্জ / Birganj','পার্বতীপুর / Parbatipur'],'কুড়িগ্রাম / Kurigram':['কুড়িগ্রাম সদর / Sadar','নাগেশ্বরী / Nageshwari','উলিপুর / Ulipur'],'গাইবান্ধা / Gaibandha':['গাইবান্ধা সদর / Sadar','পলাশবাড়ী / Palashbari','গোবিন্দগঞ্জ / Gobindaganj','সুন্দরগঞ্জ / Sundarganj']}};
+'ময়মনসিংহ':{'ময়মনসিংহ':['নান্দাইল','ময়মনসিংহ সদর','ত্রিশাল','ভালুকা','গফরগাঁও','ঈশ্বরগঞ্জ','ফুলপুর','হালুয়াঘাট','ধোবাউড়া','গৌরীপুর','মুক্তাগাছা','ফুলবাড়ীয়া','তারাকান্দা'],'নেত্রকোণা':['নেত্রকোণা সদর','কেন্দুয়া','আটপাড়া','মদন','মোহনগঞ্জ','কলমাকান্দা','দুর্গাপুর','পূর্বধলা'],'জামালপুর':['জামালপুর সদর','মেলান্দহ','ইসলামপুর','সরিষাবাড়ী','মাদারগঞ্জ'],'শেরপুর':['শেরপুর সদর','নালিতাবাড়ী','নকলা','ঝিনাইগাতী','শ্রীবরদী']},
+'ঢাকা':{'ঢাকা':['ঢাকা সদর','সাভার','ধামরাই','কেরানীগঞ্জ'],'কিশোরগঞ্জ':['কিশোরগঞ্জ সদর','হোসেনপুর','পাকুন্দিয়া','কটিয়াদী','বাজিতপুর','ভৈরব','করিমগঞ্জ','তাড়াইল'],'টাঙ্গাইল':['টাঙ্গাইল সদর','কালিহাতী','ঘাটাইল','মধুপুর','গোপালপুর','মির্জাপুর'],'গাজীপুর':['গাজীপুর সদর','কালিয়াকৈর','কাপাসিয়া','শ্রীপুর'],'নারায়ণগঞ্জ':['নারায়ণগঞ্জ সদর','আড়াইহাজার','রূপগঞ্জ','সোনারগাঁ'],'নরসিংদী':['নরসিংদী সদর','পলাশ','শিবপুর','মনোহরদী','রায়পুরা']},
+'সিলেট':{'সিলেট':['সিলেট সদর','গোলাপগঞ্জ','বিয়ানীবাজার','জকিগঞ্জ','কানাইঘাট','গোয়াইনঘাট','বিশ্বনাথ'],'মৌলভীবাজার':['মৌলভীবাজার সদর','কুলাউড়া','শ্রীমঙ্গল','বড়লেখা'],'হবিগঞ্জ':['হবিগঞ্জ সদর','নবীগঞ্জ','বাহুবল','চুনারুঘাট','মাধবপুর'],'সুনামগঞ্জ':['সুনামগঞ্জ সদর','ছাতক','জগন্নাথপুর','দিরাই']},
+'চট্টগ্রাম':{'চট্টগ্রাম':['চট্টগ্রাম সদর','পটিয়া','রাউজান','হাটহাজারী','ফটিকছড়ি','সীতাকুণ্ড'],'কুমিল্লা':['কুমিল্লা সদর','দাউদকান্দি','মুরাদনগর','দেবীদ্বার','লাকসাম'],'ব্রাহ্মণবাড়িয়া':['ব্রাহ্মণবাড়িয়া সদর','আশুগঞ্জ','সরাইল','নবীনগর'],'নোয়াখালী':['নোয়াখালী সদর','বেগমগঞ্জ','চাটখিল','হাতিয়া']},
+'রাজশাহী':{'রাজশাহী':['রাজশাহী সদর','পবা','গোদাগাড়ী','বাগমারা'],'বগুড়া':['বগুড়া সদর','শেরপুর','ধুনট','শিবগঞ্জ'],'পাবনা':['পাবনা সদর','ঈশ্বরদী','চাটমোহর','সাঁথিয়া'],'সিরাজগঞ্জ':['সিরাজগঞ্জ সদর','কাজিপুর','উল্লাপাড়া','শাহজাদপুর']},
+'খুলনা':{'খুলনা':['খুলনা সদর','দুমুরিয়া','ফুলতলা','দাকোপ'],'যশোর':['যশোর সদর','অভয়নগর','ঝিকরগাছা','মনিরামপুর'],'কুষ্টিয়া':['কুষ্টিয়া সদর','কুমারখালী','মিরপুর','দৌলতপুর']},
+'বরিশাল':{'বরিশাল':['বরিশাল সদর','বাকেরগঞ্জ','উজিরপুর','গৌরনদী'],'পটুয়াখালী':['পটুয়াখালী সদর','বাউফল','কলাপাড়া'],'ভোলা':['ভোলা সদর','দৌলতখান','লালমোহন','চরফ্যাশন']},
+'রংপুর':{'রংপুর':['রংপুর সদর','গঙ্গাচড়া','বদরগঞ্জ','মিঠাপুকুর'],'দিনাজপুর':['দিনাজপুর সদর','বিরল','বীরগঞ্জ','পার্বতীপুর'],'কুড়িগ্রাম':['কুড়িগ্রাম সদর','নাগেশ্বরী','উলিপুর'],'গাইবান্ধা':['গাইবান্ধা সদর','পলাশবাড়ী','গোবিন্দগঞ্জ','সুন্দরগঞ্জ']}};
 function el(id){return document.getElementById(id)}
 function fill(sel,list,val){sel.innerHTML='';list.forEach(function(x){var o=document.createElement('option');o.text=x;o.value=x;sel.add(o)});if(val)sel.value=val}
 function fillDistrict(){fill(el('district'),Object.keys(ADDR[el('division').value]||{}));fillUpazila()}
 function fillUpazila(){var d=ADDR[el('division').value]||{};fill(el('upazila'),d[el('district').value]||[])}
 el('division').addEventListener('change',fillDistrict);
 el('district').addEventListener('change',fillUpazila);
-fill(el('division'),Object.keys(ADDR),'ময়মনসিংহ / Mymensingh');fillDistrict();
-el('district').value='ময়মনসিংহ / Mymensingh';fillUpazila();el('upazila').value='নান্দাইল / Nandail';
+fill(el('division'),Object.keys(ADDR),'ময়মনসিংহ');fillDistrict();
+el('district').value='ময়মনসিংহ';fillUpazila();el('upazila').value='নান্দাইল';
 function preview(input){var f=input.files&&input.files[0];if(!f)return;var img=el('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';el('photoHint').style.display='none'}
 document.querySelectorAll('.mark').forEach(function(i){i.addEventListener('input',function(){var t=0;document.querySelectorAll('.mark').forEach(function(m){t+=Number(m.value)||0});el('total').value=t||''})});
 var curSig=null,pad=el('pad'),ctx=pad.getContext('2d'),drawing=false;ctx.lineWidth=2.5;ctx.lineCap='round';
