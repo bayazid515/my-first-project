@@ -1,4 +1,3 @@
-<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ছাত্র ভর্তি ফরম / Student Admission Form</title>
@@ -19,13 +18,13 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 .address{font-size:12.5px;color:#68746c}
 .pill{display:inline-block;background:#176b4b;color:#fff;border-radius:20px;padding:4px 24px;margin-top:5px;font-weight:700;font-size:15px}
 .section{display:flex;justify-content:space-between;gap:8px;background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:800;padding:5px 10px;margin:10px 0 6px;border-radius:4px;font-size:15px}
-.student{display:grid;grid-template-columns:minmax(0,1fr) 30mm;gap:10px}
+.photoWrap{width:30mm;margin:0 0 6px auto}
 .photo{height:35mm;border:1px solid #83958a;border-radius:5px;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center;font-size:11px;color:#68746c;cursor:pointer}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
 .cap{text-align:center;font-size:10px;color:#68746c;margin-top:2px}
 .field{display:grid;grid-template-columns:52mm minmax(0,1fr) 42mm;align-items:baseline;gap:7px;font-size:14.5px;padding:3.5px 0}
 .field .bn{font-weight:700}
-.field .en{font-weight:600;color:#176b4b;text-align:right;font-size:13px}
+.field .en{font-weight:700;color:#176b4b;text-align:right;font-size:13px}
 .field input,.field select{border:0;border-bottom:1px dotted #77847c;min-width:0;width:100%;padding:2px 3px;font:inherit;background:transparent;outline:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .two .field{grid-template-columns:30mm minmax(0,1fr) 26mm;font-size:13.5px}
@@ -42,16 +41,15 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 .smallSign{height:10mm}
 .commentGrid{display:grid;grid-template-columns:minmax(0,1fr) 42mm;gap:14px;align-items:end;margin-top:8px}
 .signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
-.blank{height:14mm}
+.blank{height:12mm}
+.version{text-align:right;font-size:10px;color:#9aa79e}
 #modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
 .mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
 #pad{width:100%;height:220px;border:1.5px solid #83958a;border-radius:8px;touch-action:none}
 @media(max-width:950px){
  .sheet{width:100%;padding:12px 10px}h1{font-size:21px}.ename{font-size:14px}.sub{font-size:12.5px}.address{font-size:11px}.pill{font-size:12.5px;padding:3px 14px}
  .section{font-size:12.5px;padding:4px 7px}
- .student{display:block}
- .photoWrap{width:26mm;margin:0 0 6px auto}
- .photo{height:31mm;font-size:9.5px}.cap{font-size:8.5px}
+ .photoWrap{width:26mm}.photo{height:31mm;font-size:9.5px}.cap{font-size:8.5px}
  .field{grid-template-columns:34mm minmax(0,1fr) 30mm;gap:5px;font-size:12.5px;padding:3px 0}
  .field .en{font-size:10.5px}
  .two{grid-template-columns:1fr}
@@ -65,14 +63,12 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
  body{background:#fff}.toolbar{display:none!important}
  .sheet{margin:0;box-shadow:none;width:auto;max-width:none;padding:0}
  .pill,.section{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .student{display:grid;grid-template-columns:minmax(0,1fr) 30mm;gap:10px}
- .photoWrap{width:auto;margin:0}
- .photo{height:35mm}
  .field{grid-template-columns:52mm minmax(0,1fr) 42mm;font-size:14.5px}
  .field .en{font-size:13px}
  .two{grid-template-columns:1fr 1fr}
  .two .field{grid-template-columns:30mm minmax(0,1fr) 26mm;font-size:13.5px}
  .commentGrid{grid-template-columns:minmax(0,1fr) 42mm}
+ .version{display:none}
 }
 </style></head><body>
 <div class="toolbar">
@@ -90,8 +86,12 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 </header>
 
 <div class="section"><span>১। ছাত্রের তথ্য</span><span>1. Student Information</span></div>
-<div class="student">
-<div>
+<div class="photoWrap">
+<label class="photo" for="photoFile"><span id="photoHint">ছবি / Photo<br>এখানে চাপ দিন<br>Tap here</span><img id="photoPreview" alt=""></label>
+<div class="cap">পাসপোর্ট সাইজ / Passport Size</div>
+<input type="file" id="photoFile" accept="image/*" style="display:none" onchange="preview(this)">
+<div class="sig" style="margin-top:6px"><div class="sign smallSign" data-sig></div>ছাত্রের স্বাক্ষর <small>/ Student</small></div>
+</div>
 <div class="field"><span class="bn">ছাত্রের নাম (বাংলা):</span><input><span class="en">Name (Bangla)</span></div>
 <div class="field"><span class="bn">ছাত্রের নাম (ইংরেজি):</span><input><span class="en">Name (English)</span></div>
 <div class="field"><span class="bn">পিতার নাম:</span><input><span class="en">Father's Name</span></div>
@@ -100,13 +100,6 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 <div class="field"><span class="bn">জামাত:</span><input><span class="en">Class</span></div>
 <div class="field"><span class="bn">জন্ম নিবন্ধন নম্বর:</span><input><span class="en">Birth Registration No.</span></div>
 <div class="field"><span class="bn">আইডি কার্ড নম্বর:</span><input><span class="en">ID Card No.</span></div>
-</div>
-<div class="photoWrap">
-<label class="photo" for="photoFile"><span id="photoHint">ছবি / Photo<br>এখানে চাপ দিন<br>Tap here</span><img id="photoPreview" alt=""></label>
-<div class="cap">পাসপোর্ট সাইজ / Passport Size</div>
-<input type="file" id="photoFile" accept="image/*" style="display:none" onchange="preview(this)">
-<div class="sig" style="margin-top:6px"><div class="sign smallSign" data-sig></div>ছাত্রের স্বাক্ষর <small>/ Student</small></div>
-</div></div>
 
 <div class="section"><span>২। ঠিকানা</span><span>2. Address</span></div>
 <div class="two">
@@ -147,6 +140,7 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 <div class="sig"><div class="sign" data-sig></div>মুহতামিম <small>/ Principal</small></div>
 </div>
 <div class="blank"></div>
+<div class="version">নতুন সংস্করণ / New Version</div>
 </main>
 
 <div id="modal"><div class="mbox"><b>স্বাক্ষর আঁকুন / Draw signature</b>
