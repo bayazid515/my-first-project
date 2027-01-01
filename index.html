@@ -39,7 +39,9 @@ h1{font-size:34px;line-height:1.25;margin:0;white-space:nowrap;color:#176b4b}
 .exam label{flex:1;font-size:12.5px}
 .exam input{width:42px;flex:0 0 42px;height:22px;text-align:center;border:0;border-left:1px dashed #83958a;font-size:16px;font-weight:bold}
 .exam .totalBox{grid-column:1/-1}
-.exam .totalBox input{width:62px;flex:0 0 62px}
+.exam .totalBox input{width:44px;flex:0 0 44px}
+.exam .gradeLabel{flex:0 0 auto;margin-left:6px}
+.exam select{width:86px;flex:0 0 86px;height:22px;border:0;border-left:1px dashed #83958a;background:transparent;font:inherit;font-size:12px;font-weight:bold;color:#176b4b;outline:none}
 .sig{text-align:center;font-size:11.5px;font-weight:bold;min-width:0}
 .sign{height:28px;border-bottom:1.5px solid #83958a;margin-bottom:2px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
 .sign img{max-width:100%;max-height:100%}
@@ -84,7 +86,7 @@ input[type=number]{-moz-appearance:textfield}}
 <div class="field"><label>শিক্ষাবর্ষ</label><select><option>২০২৭</option><option>২০২৮</option><option>২০২৯</option><option>২০৩০</option></select></div>
 <div class="field"><label>জামাত</label><select id="jamat"><option></option><option>নূরানী</option><option>নাযেরা</option><option>হিফজ</option><option>কিতাব বিভাগ</option><option>ইবতেদায়ী</option><option>মুতাওয়াসসিতা</option><option>সানাবিয়া</option><option>ফযীলত</option><option>তাকমীল</option></select></div>
 <div class="field"><label>নতুন/পুরাতন</label><select id="newOld"><option></option><option>নতুন</option><option>পুরাতন</option></select></div>
-<div class="field"><label>আবাসিক/অনাবাসিক</label><select><option></option><option>আবাসিক</option><option>অনাবাসিক</option></select></div>
+<div class="field"><label>আবাসিক/অনাবাসিক</label><select><option selected>আবাসিক</option><option>অনাবাসিক</option></select></div>
 <div class="field"><label>ছাত্রের ধরন</label><select><option></option><option>সাধারণ</option><option>এতিম</option><option>গরীব</option></select></div>
 <div class="field"><label>রোল নং</label><input type="number"></div>
 <div class="field" style="grid-column:1/-1"><label>মাসিক বেতন</label><input type="number" placeholder="টাকা"></div>
@@ -210,7 +212,7 @@ function renderExam(){
  if(j==='নূরানী'||j==='নাযেরা'){list=list.concat(['বাংলা','ইংরেজি','গণিত'])}
  var html='';
  list.forEach(function(s,i){html+='<div class="field"><label>'+(i+1)+'। '+s+'</label><input class="mark" type="number"></div>'});
- html+='<div class="field totalBox"><label>মোট নম্বর</label><input id="total" readonly></div>';
+ html+='<div class="field totalBox"><label>মোট নম্বর</label><input id="total" readonly><label class="gradeLabel">প্রাপ্ত বিভাগ</label><select id="grade"><option></option><option>মুমতাজ</option><option>জায়্যিদ জিদ্দান</option><option>জায়্যিদ</option><option>মাকবুল</option><option>রাসিব</option></select></div>';
  el('examBox').innerHTML=html;
  document.querySelectorAll('.mark').forEach(function(i){i.addEventListener('input',function(){var t=0;document.querySelectorAll('.mark').forEach(function(m){t+=Number(m.value)||0});el('total').value=t||''})});
 }
