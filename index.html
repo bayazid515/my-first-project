@@ -1,9 +1,11 @@
+<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ছাত্র ভর্তি ফরম / Student Admission Form</title>
 <style>
 @page{size:A4;margin:8mm}
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;background:#eef2ef;color:#202923;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif}
 .toolbar{max-width:210mm;margin:10px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0 8px}
 button{border:0;border-radius:7px;padding:10px 16px;background:#176b4b;color:#fff;font-weight:700;cursor:pointer;font-family:inherit}
@@ -23,7 +25,7 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 .cap{text-align:center;font-size:10px;color:#68746c;margin-top:2px}
 .field{display:grid;grid-template-columns:52mm minmax(0,1fr) 42mm;align-items:baseline;gap:7px;font-size:14.5px;padding:3.5px 0}
 .field .bn{font-weight:700}
-.field .en{font-weight:600;color:#4c6254;text-align:right;font-size:13px}
+.field .en{font-weight:600;color:#176b4b;text-align:right;font-size:13px}
 .field input,.field select{border:0;border-bottom:1px dotted #77847c;min-width:0;width:100%;padding:2px 3px;font:inherit;background:transparent;outline:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 .two .field{grid-template-columns:30mm minmax(0,1fr) 26mm;font-size:13.5px}
@@ -44,16 +46,17 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 #modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
 .mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
 #pad{width:100%;height:220px;border:1.5px solid #83958a;border-radius:8px;touch-action:none}
-@media(max-width:700px){
- .sheet{padding:12px 10px}h1{font-size:21px}.ename{font-size:14px}.sub{font-size:12.5px}.address{font-size:11px}.pill{font-size:12.5px;padding:3px 14px}
+@media(max-width:950px){
+ .sheet{width:100%;padding:12px 10px}h1{font-size:21px}.ename{font-size:14px}.sub{font-size:12.5px}.address{font-size:11px}.pill{font-size:12.5px;padding:3px 14px}
  .section{font-size:12.5px;padding:4px 7px}
- .student{grid-template-columns:minmax(0,1fr) 24mm;gap:7px}
- .photo{height:29mm;font-size:9.5px}.cap{font-size:8.5px}
- .field{grid-template-columns:31mm minmax(0,1fr) 25mm;gap:4px;font-size:12px;padding:3px 0}
- .field .en{font-size:10px}
+ .student{display:block}
+ .photoWrap{width:26mm;margin:0 0 6px auto}
+ .photo{height:31mm;font-size:9.5px}.cap{font-size:8.5px}
+ .field{grid-template-columns:34mm minmax(0,1fr) 30mm;gap:5px;font-size:12.5px;padding:3px 0}
+ .field .en{font-size:10.5px}
  .two{grid-template-columns:1fr}
- .two .field{grid-template-columns:31mm minmax(0,1fr) 25mm;font-size:12px}
- .two .field .en{font-size:10px}
+ .two .field{grid-template-columns:34mm minmax(0,1fr) 30mm;font-size:12.5px}
+ .two .field .en{font-size:10.5px}
  .exam{gap:5px}.markBox label{font-size:12.5px}.markBox label small{font-size:9.5px}.markBox input{font-size:15px}
  .commentGrid{grid-template-columns:minmax(0,1fr) 30mm;gap:8px}
  .signatures{gap:8px}.sig{font-size:10.5px}.sig small{font-size:8.5px}
@@ -62,7 +65,9 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
  body{background:#fff}.toolbar{display:none!important}
  .sheet{margin:0;box-shadow:none;width:auto;max-width:none;padding:0}
  .pill,.section{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .student{grid-template-columns:minmax(0,1fr) 30mm}
+ .student{display:grid;grid-template-columns:minmax(0,1fr) 30mm;gap:10px}
+ .photoWrap{width:auto;margin:0}
+ .photo{height:35mm}
  .field{grid-template-columns:52mm minmax(0,1fr) 42mm;font-size:14.5px}
  .field .en{font-size:13px}
  .two{grid-template-columns:1fr 1fr}
@@ -96,7 +101,7 @@ h1{font-size:27px;line-height:1.25;margin:0;color:#176b4b}
 <div class="field"><span class="bn">জন্ম নিবন্ধন নম্বর:</span><input><span class="en">Birth Registration No.</span></div>
 <div class="field"><span class="bn">আইডি কার্ড নম্বর:</span><input><span class="en">ID Card No.</span></div>
 </div>
-<div>
+<div class="photoWrap">
 <label class="photo" for="photoFile"><span id="photoHint">ছবি / Photo<br>এখানে চাপ দিন<br>Tap here</span><img id="photoPreview" alt=""></label>
 <div class="cap">পাসপোর্ট সাইজ / Passport Size</div>
 <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="preview(this)">
