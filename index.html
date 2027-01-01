@@ -1,55 +1,72 @@
 <!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ছাত্র ভর্তি ফরম — বড়াইল আল-জামিয়াতুল কুরআনিয়া</title>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ছাত্র ভর্তি ফরম / Student Admission Form</title>
 <style>
-@page{size:A4;margin:7mm}
-*{box-sizing:border-box}
+@page{size:A4;margin:7mm}*{box-sizing:border-box}
 body{margin:0;background:#edf2ee;color:#202923;font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif}
-.toolbar{width:210mm;margin:10px auto;display:flex;justify-content:flex-end;gap:8px}
-button{background:#176b4b;color:#fff;border:0;border-radius:6px;padding:8px 14px;font-weight:bold}
-.sheet{width:196mm;height:283mm;min-height:283mm;margin:0 auto 15px;background:white;padding:4mm 5mm;box-shadow:0 1px 12px #0002}
-header{border-bottom:2px solid #176b4b;padding-bottom:4px;margin-bottom:5px}
-.head-layout{display:grid;grid-template-columns:1fr 28mm;gap:8px;align-items:center}
-.head-title{text-align:center}
-.head-side{display:flex;flex-direction:column;gap:2px;align-items:stretch}
-.head-side .photo{height:25mm}
-.student-sign{font-size:7px;text-align:center}
-.sign-box{height:10mm;border:1px dashed #91a197;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#65756b}
-.sign-box img{max-width:100%;max-height:100%;display:none}
-
-.bism{font-size:11px;color:#176b4b}h1{font-size:20px;line-height:1.25;margin:0;color:#176b4b}
-.sub{font-size:12px;color:#98772a;font-weight:bold}.address{font-size:9px;color:#68746c;line-height:1.3}
-.pill{display:inline-block;background:#176b4b;color:#fff;border-radius:16px;padding:2px 18px;margin-top:4px;font-size:11px;font-weight:bold}
-.topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 9px;margin:5px 0}
-.field{min-width:0;font-size:9px;display:flex;align-items:end;gap:3px}
-.field label{font-weight:bold;line-height:1.2;flex:0 0 auto}
-.field input,.field select{min-width:0;width:100%;border:0;border-bottom:1px dotted #78867d;border-radius:0;background:transparent;padding:1px 2px;font:inherit;font-size:9px;outline:none}
-.section{background:#e4f1e9;border-left:3px solid #176b4b;color:#176b4b;font-weight:bold;padding:4px 7px;margin:7px 0 4px;border-radius:3px;font-size:10px;display:flex;justify-content:space-between}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;min-width:0}
-.pair .field{display:block}
-.pair label{display:block;font-size:8px;margin-bottom:1px}
-.pair input{height:15px}
-.en{font-family:Arial,sans-serif;color:#47745f;font-weight:normal}
-.student{display:grid;grid-template-columns:1fr 23mm;gap:7px}
-.photo{height:27mm;border:1px dashed #91a197;border-radius:3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:8px;color:#65756b;overflow:hidden}
+.toolbar{width:210mm;max-width:100%;margin:10px auto;display:flex;justify-content:flex-end;gap:8px;padding:0 8px}
+button{background:#176b4b;color:#fff;border:0;border-radius:6px;padding:9px 15px;font-weight:bold;cursor:pointer;font-family:inherit}
+button.secondary{background:#52645a}
+.sheet{width:196mm;min-height:283mm;margin:0 auto 15px;background:#fff;padding:7mm 8mm;box-shadow:0 1px 12px #0002;display:flex;flex-direction:column}
+header{text-align:center;border-bottom:2.5px solid #176b4b;padding-bottom:7px;margin-bottom:8px}
+.bism{font-size:15px;color:#176b4b}
+h1{font-size:34px;line-height:1.3;margin:2px 0;color:#176b4b}
+.ename{font-size:20px;font-weight:bold;color:#176b4b}
+.sub{font-size:17px;color:#98772a;font-weight:bold}
+.address{font-size:13px;color:#68746c;line-height:1.4}
+.pill{display:inline-block;background:#176b4b;color:#fff;border-radius:18px;padding:4px 26px;margin-top:6px;font-size:15px;font-weight:bold}
+.topgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin:8px 0}
+.field{min-width:0;font-size:12.5px;display:flex;align-items:end;gap:4px}
+.field label{font-weight:bold;line-height:1.3;flex:0 0 auto}
+.field input,.field select{min-width:0;width:100%;border:0;border-bottom:1px dotted #78867d;border-radius:0;background:transparent;padding:2px;font:inherit;font-size:12.5px;outline:none}
+.section{background:#e4f1e9;border-left:4px solid #176b4b;border-right:4px solid #176b4b;color:#176b4b;font-weight:bold;padding:6px 9px;margin:12px 0 8px;border-radius:4px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.pair .field{display:block}.pair label{display:block;font-size:12px;margin-bottom:2px}
+.en{font-family:Arial,sans-serif;color:#176b4b}
+.student{display:grid;grid-template-columns:minmax(0,1fr) 35mm;gap:10px}
+.photo{width:35mm;height:45mm;border:1.5px dashed #91a197;border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#65756b;overflow:hidden;cursor:pointer;margin:0 auto}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
-.photo-upload{font-size:8px;width:100%;margin-top:2px}
-.exam{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.exam .field{display:block;border:1px solid #9aafa2;border-radius:4px;padding:3px;text-align:center}
-.exam label{display:block}.exam input{margin-top:3px;text-align:center}
-.signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px;text-align:center;font-size:8px}
-.signline{border-top:1px solid #78867d;margin-top:17px;padding-top:3px}
-.declaration{border:1px solid #bdc9c1;border-radius:4px;padding:4px;font-size:8px;line-height:1.45;margin-top:4px}
-@media print{@page{size:A4;margin:7mm}body{background:#fff}.toolbar{display:none}.sheet{margin:0;padding:2mm 3mm;width:196mm;height:283mm;min-height:283mm;box-shadow:none;overflow:hidden}input,select{color:#111}}
-@media screen and (max-width:700px){.toolbar{width:100%;padding:0 8px}.sheet{width:100%;height:auto;min-height:0;padding:12px}.topgrid{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}.pair{gap:8px}.student{grid-template-columns:1fr 24mm}}
-</style></head>
-<body>
-<div class="toolbar"><button onclick="window.print()">প্রিন্ট / PDF সংরক্ষণ</button><button onclick="resetForm()">ফরম খালি করুন</button></div>
+.cap{text-align:center;font-size:10.5px;color:#68746c;margin-top:3px}
+.exam{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.exam .field{display:block;border:1.5px solid #176b4b;border-radius:7px;padding:8px 4px;text-align:center}
+.exam label{display:block;font-size:15px}.exam label small{display:block;font-size:11.5px;color:#68746c}
+.exam input{margin-top:6px;text-align:center;border-top:1px dashed #83958a;border-bottom:0;font-size:19px;font-weight:bold}
+.commentGrid{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:end;margin-top:10px}
+.sig{text-align:center;font-size:12.5px;font-weight:bold;min-width:0}
+.sig small{font-size:10.5px;color:#68746c;font-weight:normal}
+.sign{height:52px;border-bottom:1.5px solid #83958a;margin-bottom:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.sign img{max-width:100%;max-height:100%}.smallSign{height:42px}
+.signatures{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.declaration{border:1px solid #bdc9c1;border-radius:5px;padding:9px;font-size:12.5px;line-height:1.7;margin-top:6px}
+.spacer{flex:1}
+.version{text-align:right;font-size:10px;color:#9aa79e;margin-top:8px}
+#modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
+.mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
+#pad{width:100%;height:220px;border:1.5px solid #83958a;border-radius:8px;touch-action:none}
+@media screen and (max-width:820px){
+ .sheet{width:100%;min-height:0;padding:14px 12px}
+ h1{font-size:25px}.ename{font-size:16px}.sub{font-size:14px}
+ .topgrid{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}
+ .student{grid-template-columns:minmax(0,1fr) 35mm}
+ .commentGrid{grid-template-columns:minmax(0,1fr) 120px;gap:10px}
+ .signatures{gap:9px}.sig{font-size:11px}
+}
+@media print{body{background:#fff}.toolbar{display:none!important}.sheet{margin:0;padding:0;width:auto;min-height:282mm;box-shadow:none}
+.pill,.section{-webkit-print-color-adjust:exact;print-color-adjust:exact}.version{display:none}}
+</style></head><body>
+<div class="toolbar">
+<button type="button" onclick="window.print()">প্রিন্ট / PDF · Print / PDF</button>
+<button type="button" class="secondary" onclick="location.reload()">খালি করুন · Clear</button>
+</div>
 <main class="sheet">
-<header><div class="head-layout"><div class="head-title"><div class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div><h1>বড়াইল আল-জামিয়াতুল কুরআনিয়া</h1><div class="sub">কওমী ও এতিমখানা মাদ্রাসা</div><div class="address">বড়াইল, নান্দাইল, ময়মনসিংহ</div><div class="address en">Borail, Nandail, Mymensingh</div><div class="pill">ছাত্র ভর্তি ফরম / Student Admission Form</div></div><div class="head-side"><div class="photo"><span id="photoHint">ছাত্রের ছবি<br>Student Photo</span><img id="photoPreview" alt="Student photo"></div><input class="photo-upload" type="file" accept="image/*" onchange="preview(this)"></div></div></header>
+<header><div class="bism">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+<h1>বড়াইল আল-জামিয়াতুল কুরআনিয়া</h1>
+<div class="ename">Borail Al-Jamiatul Qurania</div>
+<div class="sub">কওমী ও এতিমখানা মাদ্রাসা / Qawmi and Orphanage Madrasa</div>
+<div class="address">বড়াইল, নান্দাইল, ময়মনসিংহ / Borail, Nandail, Mymensingh</div>
+<div class="pill">ছাত্র ভর্তি ফরম / Student Admission Form</div></header>
 
 <div class="topgrid">
 <div class="field"><label>ফরম নং / <span class="en">Form No.</span></label><input></div>
@@ -62,59 +79,117 @@ header{border-bottom:2px solid #176b4b;padding-bottom:4px;margin-bottom:5px}
 
 <div class="section"><span>১। ছাত্রের ব্যক্তিগত তথ্য</span><span>1. Student Information</span></div>
 <div class="student"><div class="fields">
-<div class="pair"><div class="field"><label>ছাত্রের নাম (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Student Name (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>জন্ম তারিখ (বাংলা)</label><input lang="bn" placeholder="দিন/মাস/বছর"></div><div class="field"><label class="en">Date of Birth</label><input type="date"></div></div>
-<div class="pair"><div class="field"><label>জন্ম নিবন্ধন নং (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Birth Registration No.</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>বয়স (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Age (English)</label><input lang="en"></div></div>
+<div class="pair"><div class="field"><label>ছাত্রের নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Student Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>জন্ম তারিখ (বাংলা)</label><input placeholder="দিন/মাস/বছর"></div><div class="field"><label class="en">Date of Birth</label><input type="date"></div></div>
+<div class="pair"><div class="field"><label>জন্ম নিবন্ধন নং (বাংলা)</label><input></div><div class="field"><label class="en">Birth Registration No.</label><input></div></div>
+<div class="pair"><div class="field"><label>আইডি কার্ড নং (বাংলা)</label><input></div><div class="field"><label class="en">ID Card No.</label><input></div></div>
+<div class="pair"><div class="field"><label>বয়স (বাংলা)</label><input></div><div class="field"><label class="en">Age (English)</label><input></div></div>
 <div class="field"><label>রক্তের গ্রুপ / <span class="en">Blood Group</span></label><select><option></option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
 <div class="field"><label>মোবাইল / <span class="en">Mobile</span></label><input type="tel"></div>
+</div>
+<div>
+<label class="photo" for="photoFile"><span id="photoHint">ছাত্রের ছবি<br>Student Photo<br>এখানে চাপ দিন</span><img id="photoPreview" alt=""></label>
+<div class="cap">পাসপোর্ট সাইজ / Passport Size</div>
+<input type="file" id="photoFile" accept="image/*" style="display:none" onchange="preview(this)">
+<div class="sig" style="margin-top:8px"><div class="sign smallSign" data-sig></div>ছাত্রের স্বাক্ষর <small>/ Student</small></div>
 </div></div>
 
-<div class="section"><span>২। পিতা-মাতা ও অভিভাবকের তথ্য</span><span>2. Parents & Guardian</span></div>
+<div class="section"><span>২। পিতা-মাতা ও অভিভাবকের তথ্য</span><span>2. Parents &amp; Guardian</span></div>
 <div class="fields">
-<div class="pair"><div class="field"><label>পিতার নাম (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Father’s Name (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>পিতার পেশা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Father’s Occupation</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>মাতার নাম (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Mother’s Name (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>মাতার পেশা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Mother’s Occupation</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>অভিভাবকের নাম (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Guardian’s Name (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>সম্পর্ক (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Relationship (English)</label><input lang="en"></div></div>
+<div class="pair"><div class="field"><label>পিতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>পিতার পেশা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Father's Occupation</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>মাতার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>মাতার পেশা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Mother's Occupation</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>অভিভাবকের নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Guardian's Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>সম্পর্ক (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Relationship (English)</label><input placeholder="Type in English"></div></div>
 <div class="field"><label>অভিভাবকের মোবাইল / <span class="en">Guardian Mobile</span></label><input type="tel"></div>
-<div class="pair"><div class="field"><label>অভিভাবকের NID (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Guardian NID</label><input lang="en"></div></div>
+<div class="pair"><div class="field"><label>অভিভাবকের NID (বাংলা)</label><input></div><div class="field"><label class="en">Guardian NID</label><input></div></div>
 </div>
 
 <div class="section"><span>৩। ঠিকানা</span><span>3. Address</span></div>
 <div class="fields">
-<div class="pair"><div class="field"><label>বিভাগ (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Division (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>জেলা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">District (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>উপজেলা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Upazila (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>ইউনিয়ন (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Union (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>গ্রাম/মহল্লা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Village / Area (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>ডাকঘর (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Post Office (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>বর্তমান ঠিকানা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Present Address (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>স্থায়ী ঠিকানা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Permanent Address (English)</label><input lang="en"></div></div>
+<div class="pair"><div class="field"><label>বিভাগ (বাংলা)</label><select id="division"></select></div><div class="field"><label class="en">Division (English)</label><input id="divisionEn" readonly></div></div>
+<div class="pair"><div class="field"><label>জেলা (বাংলা)</label><select id="district"></select></div><div class="field"><label class="en">District (English)</label><input id="districtEn" readonly></div></div>
+<div class="pair"><div class="field"><label>উপজেলা (বাংলা)</label><select id="upazila"></select></div><div class="field"><label class="en">Upazila (English)</label><input id="upazilaEn" readonly></div></div>
+<div class="pair"><div class="field"><label>ইউনিয়ন (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Union (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>গ্রাম/মহল্লা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Village / Area (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>ডাকঘর (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Post Office (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>বর্তমান ঠিকানা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Present Address (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>স্থায়ী ঠিকানা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Permanent Address (English)</label><input placeholder="Type in English"></div></div>
 </div>
 
 <div class="section"><span>৪। পূর্বের শিক্ষা</span><span>4. Previous Madrasa</span></div>
 <div class="fields">
-<div class="pair"><div class="field"><label>মাদ্রাসার নাম (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Madrasa Name (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>ঠিকানা (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Address (English)</label><input lang="en"></div></div>
-<div class="pair"><div class="field"><label>সর্বশেষ জামাত (বাংলা)</label><input lang="bn"></div><div class="field"><label class="en">Last Class (English)</label><input lang="en"></div></div>
+<div class="pair"><div class="field"><label>মাদ্রাসার নাম (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Madrasa Name (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>ঠিকানা (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Address (English)</label><input placeholder="Type in English"></div></div>
+<div class="pair"><div class="field"><label>সর্বশেষ জামাত (বাংলা)</label><input placeholder="বাংলায় লিখুন"></div><div class="field"><label class="en">Last Class (English)</label><input placeholder="Type in English"></div></div>
 <div class="field"><label>ছাড়পত্র / <span class="en">Certificate</span></label><select><option></option><option>আছে / Yes</option><option>নেই / No</option></select></div>
 </div>
 
 <div class="section"><span>৫। ভর্তি পরীক্ষার নম্বর</span><span>5. Admission Test Marks</span></div>
 <div class="exam">
-<div class="field"><label>নূরানী / Noorani</label><input type="number" min="0" max="100"></div>
-<div class="field"><label>নাজেরা / Nazera</label><input type="number" min="0" max="100"></div>
-<div class="field"><label>হিফজ / Hifz</label><input type="number" min="0" max="100"></div>
-<div class="field"><label>মোট / Total</label><input type="number"></div>
+<div class="field"><label>নূরানী<small>Noorani</small></label><input class="mark" type="number"></div>
+<div class="field"><label>নাযেরা<small>Nazera</small></label><input class="mark" type="number"></div>
+<div class="field"><label>হিফজ<small>Hifz</small></label><input class="mark" type="number"></div>
+<div class="field"><label>মোট নম্বর<small>Total Marks</small></label><input id="total" readonly></div>
 </div>
-<div class="field" style="margin-top:5px"><label>পরীক্ষকের মন্তব্য / <span class="en">Examiner’s Comment</span></label><input></div>
-<div class="section"><span>৬। অঙ্গীকার ও স্বাক্ষর</span><span>6. Declaration & Signatures</span></div>
+<div class="commentGrid">
+<div>
+<div class="field"><label>পরীক্ষকের মন্তব্য:</label><input placeholder="বাংলায় লিখুন"></div>
+<div class="field" style="margin-top:6px"><label class="en">Examiner's Comment:</label><input placeholder="Type in English"></div>
+</div>
+<div class="sig"><div class="sign smallSign" data-sig></div>পরীক্ষকের স্বাক্ষর <small>/ Examiner</small></div>
+</div>
+
+<div class="section"><span>৬। অঙ্গীকার ও স্বাক্ষর</span><span>6. Declaration &amp; Signatures</span></div>
 <div class="declaration">আমি অঙ্গীকার করছি যে, আমার সন্তান/পোষ্য মাদ্রাসার সকল নিয়ম-কানুন মেনে চলবে। মাদ্রাসা নির্ধারিত বেতন ও অন্যান্য পাওনা যথাসময়ে পরিশোধ করব। উপরে প্রদত্ত সকল তথ্য সঠিক। / I agree that my child/ward will follow the madrasa rules and that the information provided above is correct.</div>
-<div class="signatures"><div class="signline">অভিভাবক / Guardian</div><div class="signline">পিতা / Father</div><div class="signline">ছাত্র / Student</div><div class="signline">মুহতামিম / Principal</div></div>
+<div class="spacer"></div>
+<div class="signatures">
+<div class="sig"><div class="sign" data-sig></div>অভিভাবক <small>/ Guardian</small></div>
+<div class="sig"><div class="sign" data-sig></div>পিতা <small>/ Father</small></div>
+<div class="sig"><div class="sign" data-sig></div>মাতা <small>/ Mother</small></div>
+<div class="sig"><div class="sign" data-sig></div>মুহতামিম <small>/ Principal</small></div>
+</div>
+<div class="version">নতুন সংস্করণ / New Version</div>
 </main>
+
+<div id="modal"><div class="mbox"><b>স্বাক্ষর আঁকুন / Draw signature</b>
+<canvas id="pad" width="520" height="220"></canvas>
+<div class="toolbar" style="justify-content:center">
+<button type="button" id="btnSigSave">বসান / Use</button>
+<button type="button" class="secondary" id="btnSigClear">মুছুন / Clear</button>
+<button type="button" class="secondary" id="btnSigClose">বন্ধ / Close</button></div></div></div>
+
 <script>
-function preview(el){const f=el.files&&el.files[0];if(!f)return;const img=document.getElementById('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';document.getElementById('photoHint').style.display='none'}
-function resetForm(){if(confirm('সব তথ্য মুছে ফেলবেন?')){document.querySelectorAll('input').forEach(e=>{if(e.type==='file')e.value='';else e.value=e.defaultValue||''});document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);document.getElementById('photoPreview').style.display='none';document.getElementById('photoHint').style.display='block';}}
-</script></body></html>
+var ADDR={
+'ময়মনসিংহ|Mymensingh':{'ময়মনসিংহ|Mymensingh':['নান্দাইল|Nandail','ময়মনসিংহ সদর|Mymensingh Sadar','ত্রিশাল|Trishal','ভালুকা|Bhaluka','গফরগাঁও|Gafargaon','ঈশ্বরগঞ্জ|Ishwarganj','ফুলপুর|Phulpur','হালুয়াঘাট|Haluaghat','ধোবাউড়া|Dhobaura','গৌরীপুর|Gouripur','মুক্তাগাছা|Muktagacha','ফুলবাড়ীয়া|Fulbaria','তারাকান্দা|Tarakanda'],'নেত্রকোণা|Netrokona':['নেত্রকোণা সদর|Netrokona Sadar','কেন্দুয়া|Kendua','আটপাড়া|Atpara','মদন|Madan','মোহনগঞ্জ|Mohanganj','কলমাকান্দা|Kalmakanda','দুর্গাপুর|Durgapur','পূর্বধলা|Purbadhala'],'জামালপুর|Jamalpur':['জামালপুর সদর|Jamalpur Sadar','মেলান্দহ|Melandah','ইসলামপুর|Islampur','সরিষাবাড়ী|Sarishabari','মাদারগঞ্জ|Madarganj'],'শেরপুর|Sherpur':['শেরপুর সদর|Sherpur Sadar','নালিতাবাড়ী|Nalitabari','নকলা|Nakla','ঝিনাইগাতী|Jhenaigati','শ্রীবরদী|Sreebardi']},
+'ঢাকা|Dhaka':{'ঢাকা|Dhaka':['ঢাকা সদর|Dhaka Sadar','সাভার|Savar','ধামরাই|Dhamrai','কেরানীগঞ্জ|Keraniganj'],'কিশোরগঞ্জ|Kishoreganj':['কিশোরগঞ্জ সদর|Kishoreganj Sadar','হোসেনপুর|Hossainpur','পাকুন্দিয়া|Pakundia','কটিয়াদী|Katiadi','বাজিতপুর|Bajitpur','ভৈরব|Bhairab','করিমগঞ্জ|Karimganj','তাড়াইল|Tarail'],'টাঙ্গাইল|Tangail':['টাঙ্গাইল সদর|Tangail Sadar','কালিহাতী|Kalihati','ঘাটাইল|Ghatail','মধুপুর|Madhupur','গোপালপুর|Gopalpur','মির্জাপুর|Mirzapur'],'গাজীপুর|Gazipur':['গাজীপুর সদর|Gazipur Sadar','কালিয়াকৈর|Kaliakair','কাপাসিয়া|Kapasia','শ্রীপুর|Sreepur'],'নারায়ণগঞ্জ|Narayanganj':['নারায়ণগঞ্জ সদর|Narayanganj Sadar','আড়াইহাজার|Araihazar','রূপগঞ্জ|Rupganj','সোনারগাঁ|Sonargaon'],'নরসিংদী|Narsingdi':['নরসিংদী সদর|Narsingdi Sadar','পলাশ|Palash','শিবপুর|Shibpur','মনোহরদী|Monohardi','রায়পুরা|Raipura']},
+'সিলেট|Sylhet':{'সিলেট|Sylhet':['সিলেট সদর|Sylhet Sadar','গোলাপগঞ্জ|Golapganj','বিয়ানীবাজার|Beanibazar','জকিগঞ্জ|Zakiganj','কানাইঘাট|Kanaighat','গোয়াইনঘাট|Gowainghat','বিশ্বনাথ|Bishwanath'],'মৌলভীবাজার|Moulvibazar':['মৌলভীবাজার সদর|Moulvibazar Sadar','কুলাউড়া|Kulaura','শ্রীমঙ্গল|Sreemangal','বড়লেখা|Barlekha'],'হবিগঞ্জ|Habiganj':['হবিগঞ্জ সদর|Habiganj Sadar','নবীগঞ্জ|Nabiganj','বাহুবল|Bahubal','চুনারুঘাট|Chunarughat','মাধবপুর|Madhabpur'],'সুনামগঞ্জ|Sunamganj':['সুনামগঞ্জ সদর|Sunamganj Sadar','ছাতক|Chhatak','জগন্নাথপুর|Jagannathpur','দিরাই|Derai']},
+'চট্টগ্রাম|Chattogram':{'চট্টগ্রাম|Chattogram':['চট্টগ্রাম সদর|Chattogram Sadar','পটিয়া|Patiya','রাউজান|Raozan','হাটহাজারী|Hathazari','ফটিকছড়ি|Fatikchhari','সীতাকুণ্ড|Sitakunda'],'কুমিল্লা|Cumilla':['কুমিল্লা সদর|Cumilla Sadar','দাউদকান্দি|Daudkandi','মুরাদনগর|Muradnagar','দেবীদ্বার|Debidwar','লাকসাম|Laksam'],'ব্রাহ্মণবাড়িয়া|Brahmanbaria':['ব্রাহ্মণবাড়িয়া সদর|Brahmanbaria Sadar','আশুগঞ্জ|Ashuganj','সরাইল|Sarail','নবীনগর|Nabinagar'],'নোয়াখালী|Noakhali':['নোয়াখালী সদর|Noakhali Sadar','বেগমগঞ্জ|Begumganj','চাটখিল|Chatkhil','হাতিয়া|Hatiya']},
+'রাজশাহী|Rajshahi':{'রাজশাহী|Rajshahi':['রাজশাহী সদর|Rajshahi Sadar','পবা|Paba','গোদাগাড়ী|Godagari','বাগমারা|Bagmara'],'বগুড়া|Bogura':['বগুড়া সদর|Bogura Sadar','শেরপুর|Sherpur','ধুনট|Dhunat','শিবগঞ্জ|Shibganj'],'পাবনা|Pabna':['পাবনা সদর|Pabna Sadar','ঈশ্বরদী|Ishwardi','চাটমোহর|Chatmohar','সাঁথিয়া|Santhia'],'সিরাজগঞ্জ|Sirajganj':['সিরাজগঞ্জ সদর|Sirajganj Sadar','কাজিপুর|Kazipur','উল্লাপাড়া|Ullahpara','শাহজাদপুর|Shahjadpur']},
+'খুলনা|Khulna':{'খুলনা|Khulna':['খুলনা সদর|Khulna Sadar','দুমুরিয়া|Dumuria','ফুলতলা|Phultala','দাকোপ|Dacope'],'যশোর|Jashore':['যশোর সদর|Jashore Sadar','অভয়নগর|Abhaynagar','ঝিকরগাছা|Jhikargachha','মনিরামপুর|Manirampur'],'কুষ্টিয়া|Kushtia':['কুষ্টিয়া সদর|Kushtia Sadar','কুমারখালী|Kumarkhali','মিরপুর|Mirpur','দৌলতপুর|Daulatpur']},
+'বরিশাল|Barishal':{'বরিশাল|Barishal':['বরিশাল সদর|Barishal Sadar','বাকেরগঞ্জ|Bakerganj','উজিরপুর|Wazirpur','গৌরনদী|Gournadi'],'পটুয়াখালী|Patuakhali':['পটুয়াখালী সদর|Patuakhali Sadar','বাউফল|Bauphal','কলাপাড়া|Kalapara'],'ভোলা|Bhola':['ভোলা সদর|Bhola Sadar','দৌলতখান|Daulatkhan','লালমোহন|Lalmohan','চরফ্যাশন|Char Fasson']},
+'রংপুর|Rangpur':{'রংপুর|Rangpur':['রংপুর সদর|Rangpur Sadar','গঙ্গাচড়া|Gangachara','বদরগঞ্জ|Badarganj','মিঠাপুকুর|Mithapukur'],'দিনাজপুর|Dinajpur':['দিনাজপুর সদর|Dinajpur Sadar','বিরল|Biral','বীরগঞ্জ|Birganj','পার্বতীপুর|Parbatipur'],'কুড়িগ্রাম|Kurigram':['কুড়িগ্রাম সদর|Kurigram Sadar','নাগেশ্বরী|Nageshwari','উলিপুর|Ulipur'],'গাইবান্ধা|Gaibandha':['গাইবান্ধা সদর|Gaibandha Sadar','পলাশবাড়ী|Palashbari','গোবিন্দগঞ্জ|Gobindaganj','সুন্দরগঞ্জ|Sundarganj']}};
+function el(id){return document.getElementById(id)}
+function bn(s){return s.split('|')[0]}function en(s){return s.split('|')[1]||''}
+function fill(sel,list){sel.innerHTML='';list.forEach(function(x){var o=document.createElement('option');o.text=bn(x);o.value=x;sel.add(o)})}
+function syncEn(){el('divisionEn').value=en(el('division').value);el('districtEn').value=en(el('district').value);el('upazilaEn').value=en(el('upazila').value)}
+function fillDistrict(){fill(el('district'),Object.keys(ADDR[el('division').value]||{}));fillUpazila()}
+function fillUpazila(){var d=ADDR[el('division').value]||{};fill(el('upazila'),d[el('district').value]||[]);syncEn()}
+el('division').addEventListener('change',fillDistrict);
+el('district').addEventListener('change',fillUpazila);
+el('upazila').addEventListener('change',syncEn);
+fill(el('division'),Object.keys(ADDR));fillDistrict();
+function preview(input){var f=input.files&&input.files[0];if(!f)return;var img=el('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';el('photoHint').style.display='none'}
+document.querySelectorAll('.mark').forEach(function(i){i.addEventListener('input',function(){var t=0;document.querySelectorAll('.mark').forEach(function(m){t+=Number(m.value)||0});el('total').value=t||''})});
+var curSig=null,pad=el('pad'),ctx=pad.getContext('2d'),drawing=false;ctx.lineWidth=2.5;ctx.lineCap='round';
+function pos(e){var r=pad.getBoundingClientRect();return[(e.clientX-r.left)*pad.width/r.width,(e.clientY-r.top)*pad.height/r.height]}
+pad.addEventListener('pointerdown',function(e){drawing=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p[0],p[1])});
+pad.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);ctx.lineTo(p[0],p[1]);ctx.stroke()});
+window.addEventListener('pointerup',function(){drawing=false});
+document.querySelectorAll('[data-sig]').forEach(function(box){box.addEventListener('click',function(){curSig=box;el('modal').style.display='flex';ctx.clearRect(0,0,pad.width,pad.height)})});
+el('btnSigClear').addEventListener('click',function(){ctx.clearRect(0,0,pad.width,pad.height)});
+el('btnSigClose').addEventListener('click',function(){el('modal').style.display='none'});
+el('btnSigSave').addEventListener('click',function(){curSig.innerHTML='<img src="'+pad.toDataURL()+'">';el('modal').style.display='none'});
+</script>
+</body></html>
