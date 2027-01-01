@@ -1,104 +1,118 @@
+<!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ছাত্র ভর্তি ফরম / Student Admission Form</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Serif+Bengali:wght@700;800&display=swap');
-*{box-sizing:border-box}body{margin:0;background:#e8efe9;font-family:'Hind Siliguri',sans-serif;color:#1c2b21}
-.wrap{max-width:900px;margin:12px auto;padding:0 10px}.sheet{background:#fff;border-radius:12px;padding:20px 22px}
-.mast{text-align:center;border-bottom:3px double #14663f;padding-bottom:9px}
-.bis{font-size:20px;color:#14663f}.mname{font-family:'Noto Serif Bengali',serif;font-size:40px;font-weight:800;color:#0d4d2e;line-height:1.25}
-.ename{font-size:19px;font-weight:700;color:#0d4d2e}
-.sname{font-family:'Noto Serif Bengali',serif;font-size:20px;font-weight:700;color:#8a6d1f}.esname{font-size:14px;font-weight:600;color:#8a6d1f}
-.addr{font-size:15px}.ftitle{display:inline-block;margin-top:7px;background:#14663f;color:#fff;font-weight:700;font-size:18px;padding:3px 34px;border-radius:20px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}.three{grid-template-columns:1fr 1fr 1fr}.full{grid-column:1/-1}
-.f{display:flex;align-items:end;gap:5px;min-width:0}.f label{font-size:14px;font-weight:600;white-space:nowrap;line-height:1.25}
-.f label small{display:block;font-size:11px;font-weight:500;color:#4c6254}
-input,select{width:100%;min-width:0;border:0;border-bottom:1px dotted #7d9685;background:#fbfdfb;padding:4px;font:16px 'Hind Siliguri'}
-.sec{background:#e3f0e6;color:#0d4d2e;font-weight:700;font-size:16px;padding:5px 10px;border-radius:6px;margin:15px 0 10px;border-left:5px solid #14663f}
-.sec small{font-size:12px;font-weight:600;color:#41614e}
-.pgrid{display:grid;grid-template-columns:1fr 145px;gap:16px}
-.photo{width:145px;height:175px;border:1.5px solid #8ba892;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6d8272;overflow:hidden;cursor:pointer;background:#f7faf7}
-.photo img{width:100%;height:100%;object-fit:cover}.cap{text-align:center;font-size:12px;color:#6d8272}
-.sig{text-align:center;font-weight:600;font-size:14px;line-height:1.25}.sig small{display:block;font-size:11px;font-weight:500;color:#4c6254}
-.sigbox{height:58px;border-bottom:1.5px solid #8ba892;cursor:pointer;overflow:hidden;margin-bottom:4px}
-.sigbox img{width:100%;height:100%;object-fit:contain}.smallSig{height:46px}
-.signs{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:14px}
-.commentGrid{display:grid;grid-template-columns:1fr 180px;gap:16px;align-items:end;margin-top:10px}
-.blank{height:90px}
+*{box-sizing:border-box}body{margin:0;background:#dfe7e2;font-family:'Hind Siliguri',sans-serif;color:#14231a}
+.wrap{max-width:920px;margin:14px auto;padding:0 10px}
+.sheet{background:#fff;border:2px solid #0b4d2e;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #0002}
+.banner{background:linear-gradient(135deg,#0b4d2e,#127a47);color:#fff;text-align:center;padding:16px 12px 13px;border-bottom:5px solid #c9a227}
+.bis{font-size:19px;color:#ffe9a8}.mname{font-family:'Noto Serif Bengali',serif;font-size:39px;font-weight:800;line-height:1.25}
+.ename{font-size:18px;font-weight:700;letter-spacing:.4px}
+.sname{font-size:17px;font-weight:600;color:#ffe9a8}.addr{font-size:14px;color:#e6f2ea}
+.ftitle{display:inline-block;margin-top:8px;background:#c9a227;color:#17300f;font-weight:700;font-size:17px;padding:4px 34px;border-radius:4px}
+.body{padding:14px 18px 18px}
+.sec{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font-weight:700;font-size:16px;color:#0b4d2e}
+.sec b{background:#0b4d2e;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.sec:after{content:"";flex:1;border-top:2px solid #c9a227}
+.sec small{font-size:12px;color:#5a6f60;font-weight:600}
+table{width:100%;border-collapse:collapse}
+td{border:1px solid #b9cec0;padding:5px 8px;vertical-align:middle}
+td.lab{background:#eef5f0;width:31%;font-weight:600;font-size:13.5px;line-height:1.25}
+td.lab small{display:block;font-size:10.5px;color:#5a6f60;font-weight:500}
+input,select{width:100%;border:0;background:transparent;font:15px 'Hind Siliguri';outline:none;padding:2px}
+.topGrid{display:grid;grid-template-columns:155px 1fr;gap:16px;align-items:start}
+.photo{width:155px;height:185px;border:2px solid #0b4d2e;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:#6d8272;overflow:hidden;cursor:pointer;background:#f7faf7}
+.photo img{width:100%;height:100%;object-fit:cover}.cap{text-align:center;font-size:11.5px;color:#5a6f60;margin-top:3px}
+.sig{text-align:center;font-weight:600;font-size:13px;line-height:1.25}.sig small{display:block;font-size:10.5px;color:#5a6f60;font-weight:500}
+.sigbox{height:52px;border:1px solid #b9cec0;border-radius:6px;cursor:pointer;overflow:hidden;margin-bottom:4px;background:#fff}
+.sigbox img{width:100%;height:100%;object-fit:contain}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.markBox{border:1.5px solid #0b4d2e;border-radius:10px;text-align:center;padding:8px 4px;background:#f4faf6}
+.markBox label{font-weight:700;font-size:15px;display:block;line-height:1.2}.markBox label small{display:block;font-size:11px;color:#5a6f60}
+.markBox input{text-align:center;font-size:20px;font-weight:700;border-top:1px dashed #8ba892;margin-top:5px}
+.totalBox{background:#0b4d2e;color:#fff}.totalBox label small{color:#ffe9a8}.totalBox input{color:#ffe9a8}
+.commentGrid{display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:end;margin-top:12px}
+.commentGrid .f{border:1px solid #b9cec0;border-radius:8px;padding:6px 10px}
+.commentGrid label{font-weight:600;font-size:13.5px}.commentGrid label small{display:block;font-size:10.5px;color:#5a6f60}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.blank{height:80px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
-button{border:0;border-radius:8px;background:#14663f;color:#fff;padding:11px 20px;font:600 15px 'Hind Siliguri';cursor:pointer}
+button{border:0;border-radius:8px;background:#0b4d2e;color:#fff;padding:11px 20px;font:600 15px 'Hind Siliguri';cursor:pointer}
 .black{background:#222}
 #modal{display:none;position:fixed;inset:0;background:#000a;z-index:9;align-items:center;justify-content:center}
 .mbox{background:#fff;border-radius:12px;padding:14px;width:min(94vw,560px)}
 #pad{width:100%;height:220px;border:1.5px solid #8ba892;border-radius:8px;touch-action:none}
-@media(max-width:700px){.row,.three{grid-template-columns:1fr}.mname{font-size:29px}.ename{font-size:15px}.pgrid{grid-template-columns:1fr 115px}.photo{width:115px;height:140px}.commentGrid{grid-template-columns:1fr 130px}}
+@media(max-width:700px){.mname{font-size:28px}.ename{font-size:14px}.topGrid{grid-template-columns:118px 1fr}.photo{width:118px;height:142px}
+.marks{grid-template-columns:repeat(2,1fr)}.signs{grid-template-columns:repeat(2,1fr)}.commentGrid{grid-template-columns:1fr 135px}td.lab{width:42%}}
 @media print{@page{size:A4 portrait;margin:6mm}body{background:#fff}.actions{display:none!important}
-.wrap{margin:0;padding:0;max-width:none}.sheet{padding:0;border-radius:0}
-.mast{padding-bottom:5px}.bis{font-size:16px}.mname{font-size:34px}.ename{font-size:16px}.sname{font-size:16px}.esname{font-size:12px}.addr{font-size:13px}
-.ftitle{font-size:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sec{margin:9px 0 6px;padding:3px 8px;font-size:14.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.f label{font-size:12.5px}.f label small{font-size:10px}input,select{font-size:13.5px;padding:2px}
-.row{gap:6px 13px}.photo{width:32mm;height:39mm}.pgrid{grid-template-columns:1fr 32mm}
-.sigbox{height:46px}.smallSig{height:36px}.blank{height:65px}}
+.wrap{margin:0;padding:0;max-width:none}.sheet{box-shadow:none;border-radius:0}
+.banner{padding:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bis{font-size:15px}.mname{font-size:32px}.ename{font-size:15px}.sname{font-size:14px}.addr{font-size:12px}.ftitle{font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.body{padding:8px 12px}.sec{margin:10px 0 5px;font-size:14px}
+td{padding:3px 6px}td.lab{font-size:12px}input,select{font-size:13px}
+.photo{width:31mm;height:37mm}.topGrid{grid-template-columns:31mm 1fr}
+.sigbox{height:42px}.blank{height:55px}.markBox input{font-size:17px}}
 </style></head><body><div class="wrap">
 <main class="sheet">
-<div class="mast"><div class="bis">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<div class="banner"><div class="bis">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 <div class="mname">বড়াইল আল-জামিয়াতুল কুরআনিয়া</div>
-<div class="ename">Borail Al-Jamiatul Qurania</div>
-<div class="sname">কওমী ও এতিমখানা মাদ্রাসা</div>
-<div class="esname">Qawmi and Orphanage Madrasa</div>
+<div class="ename">BORAIL AL-JAMIATUL QURANIA</div>
+<div class="sname">কওমী ও এতিমখানা মাদ্রাসা / Qawmi and Orphanage Madrasa</div>
 <div class="addr">বড়াইল, নান্দাইল, ময়মনসিংহ / Borail, Nandail, Mymensingh</div>
-<div><span class="ftitle">ছাত্র ভর্তি ফরম / Student Admission Form</span></div></div>
+<div><span class="ftitle">ছাত্র ভর্তি ফরম / STUDENT ADMISSION FORM</span></div></div>
 
-<div class="sec">১। ছাত্রের তথ্য <small>/ 1. Student Information</small></div>
-<div class="pgrid"><div class="row">
-<div class="f full"><label>ছাত্রের নাম (বাংলা):<small>Student Name (Bangla)</small></label><input id="name"></div>
-<div class="f full"><label>ছাত্রের নাম (ইংরেজি):<small>Student Name (English)</small></label><input id="nameEn"></div>
-<div class="f"><label>পিতার নাম:<small>Father's Name</small></label><input id="father"></div>
-<div class="f"><label>মাতার নাম:<small>Mother's Name</small></label><input id="mother"></div>
-<div class="f"><label>মোবাইল:<small>Mobile</small></label><input id="phone"></div>
-<div class="f"><label>জামাত/শ্রেণি:<small>Class</small></label><input id="cls"></div>
-<div class="f full"><label>জন্ম নিবন্ধন নম্বর (বাধ্যতামূলক নয়):<small>Birth Registration No. (Optional)</small></label><input id="birth"></div>
-<div class="f full"><label>আইডি কার্ড নম্বর (বাধ্যতামূলক নয়):<small>ID Card No. (Optional)</small></label><input id="nid"></div>
-</div>
+<div class="body">
+<div class="sec"><b>১</b> ছাত্রের তথ্য <small>/ Student Information</small></div>
+<div class="topGrid">
 <div><label class="photo" for="photoFile" id="photoBox">ছবি<br>এখানে চাপ দিন<br>Photo<br>Tap here</label>
 <div class="cap">পাসপোর্ট সাইজ ছবি / Passport Size Photo</div>
 <input type="file" id="photoFile" accept="image/*" style="display:none">
-<div class="sig" style="margin-top:6px"><div class="sigbox smallSig" data-sig></div>ছাত্রের স্বাক্ষর<small>Student's Signature</small></div>
-</div></div>
+<div class="sig" style="margin-top:8px"><div class="sigbox" data-sig></div>ছাত্রের স্বাক্ষর<small>Student's Signature</small></div></div>
+<table>
+<tr><td class="lab">ছাত্রের নাম (বাংলা)<small>Student Name (Bangla)</small></td><td><input id="name"></td></tr>
+<tr><td class="lab">ছাত্রের নাম (ইংরেজি)<small>Student Name (English)</small></td><td><input id="nameEn"></td></tr>
+<tr><td class="lab">পিতার নাম<small>Father's Name</small></td><td><input id="father"></td></tr>
+<tr><td class="lab">মাতার নাম<small>Mother's Name</small></td><td><input id="mother"></td></tr>
+<tr><td class="lab">মোবাইল<small>Mobile</small></td><td><input id="phone"></td></tr>
+<tr><td class="lab">জামাত/শ্রেণি<small>Class</small></td><td><input id="cls"></td></tr>
+<tr><td class="lab">জন্ম নিবন্ধন নম্বর (বাধ্যতামূলক নয়)<small>Birth Registration No. (Optional)</small></td><td><input id="birth"></td></tr>
+<tr><td class="lab">আইডি কার্ড নম্বর (বাধ্যতামূলক নয়)<small>ID Card No. (Optional)</small></td><td><input id="nid"></td></tr>
+</table></div>
 
-<div class="sec">২। ঠিকানা <small>/ 2. Address</small></div>
-<div class="row">
-<div class="f"><label>বিভাগ:<small>Division</small></label><select id="division"></select></div>
-<div class="f"><label>জেলা:<small>District</small></label><select id="district"></select></div>
-<div class="f"><label>উপজেলা:<small>Upazila</small></label><select id="upazila"></select></div>
-<div class="f"><label>ইউনিয়ন:<small>Union</small></label><input id="union"></div>
-<div class="f"><label>গ্রাম:<small>Village</small></label><input id="village"></div>
-<div class="f"><label>ডাকঘর:<small>Post Office</small></label><input id="post"></div>
-<div class="f full"><label>বিস্তারিত ঠিকানা:<small>Full Address</small></label><input id="address"></div>
-</div>
+<div class="sec"><b>২</b> ঠিকানা <small>/ Address</small></div>
+<table>
+<tr><td class="lab">বিভাগ<small>Division</small></td><td><select id="division"></select></td>
+<td class="lab">জেলা<small>District</small></td><td><select id="district"></select></td></tr>
+<tr><td class="lab">উপজেলা<small>Upazila</small></td><td><select id="upazila"></select></td>
+<td class="lab">ইউনিয়ন<small>Union</small></td><td><input id="union"></td></tr>
+<tr><td class="lab">গ্রাম<small>Village</small></td><td><input id="village"></td>
+<td class="lab">ডাকঘর<small>Post Office</small></td><td><input id="post"></td></tr>
+<tr><td class="lab">বিস্তারিত ঠিকানা<small>Full Address</small></td><td colspan="3"><input id="address"></td></tr>
+</table>
 
-<div class="sec">৩। পূর্বের মাদ্রাসার তথ্য <small>/ 3. Previous Madrasa Information</small></div>
-<div class="row">
-<div class="f"><label>পূর্বের মাদ্রাসার নাম:<small>Previous Madrasa Name</small></label><input id="previous"></div>
-<div class="f"><label>পূর্বের মাদ্রাসার ঠিকানা:<small>Previous Madrasa Address</small></label><input id="previousAddr"></div>
-<div class="f"><label>সর্বশেষ জামাত:<small>Last Class</small></label><input id="previousClass"></div>
-<div class="f"><label>ছাড়পত্র/সনদ:<small>Release Letter / Certificate</small></label><select id="certificate"><option>নেই / No</option><option>আছে / Yes</option></select></div>
-</div>
+<div class="sec"><b>৩</b> পূর্বের মাদ্রাসার তথ্য <small>/ Previous Madrasa Information</small></div>
+<table>
+<tr><td class="lab">পূর্বের মাদ্রাসার নাম<small>Previous Madrasa Name</small></td><td><input id="previous"></td>
+<td class="lab">সর্বশেষ জামাত<small>Last Class</small></td><td><input id="previousClass"></td></tr>
+<tr><td class="lab">পূর্বের মাদ্রাসার ঠিকানা<small>Previous Madrasa Address</small></td><td><input id="previousAddr"></td>
+<td class="lab">ছাড়পত্র/সনদ<small>Release Letter / Certificate</small></td><td><select id="certificate"><option>নেই / No</option><option>আছে / Yes</option></select></td></tr>
+</table>
 
-<div class="sec">৪। ভর্তি পরীক্ষার নম্বর <small>/ 4. Admission Test Marks</small></div>
-<div class="row three">
-<div class="f"><label>নূরানী:<small>Noorani</small></label><input class="mark" type="number"></div>
-<div class="f"><label>নাযেরা:<small>Nazera</small></label><input class="mark" type="number"></div>
-<div class="f"><label>হিফজ:<small>Hifz</small></label><input class="mark" type="number"></div>
-<div class="f"><label>মোট নম্বর:<small>Total Marks</small></label><input id="total" readonly></div>
+<div class="sec"><b>৪</b> ভর্তি পরীক্ষার নম্বর <small>/ Admission Test Marks</small></div>
+<div class="marks">
+<div class="markBox"><label>নূরানী<small>Noorani</small></label><input class="mark" type="number"></div>
+<div class="markBox"><label>নাযেরা<small>Nazera</small></label><input class="mark" type="number"></div>
+<div class="markBox"><label>হিফজ<small>Hifz</small></label><input class="mark" type="number"></div>
+<div class="markBox totalBox"><label>মোট নম্বর<small>Total Marks</small></label><input id="total" readonly></div>
 </div>
 <div class="commentGrid">
-<div class="f"><label>পরীক্ষকের মন্তব্য:<small>Examiner's Comment</small></label><input id="comment"></div>
-<div class="sig"><div class="sigbox smallSig" data-sig></div>পরীক্ষকের স্বাক্ষর<small>Examiner's Signature</small></div>
+<div class="f"><label>পরীক্ষকের মন্তব্য<small>Examiner's Comment</small></label><input id="comment"></div>
+<div class="sig"><div class="sigbox" data-sig></div>পরীক্ষকের স্বাক্ষর<small>Examiner's Signature</small></div>
 </div>
 
-<div class="sec">৫। স্বাক্ষর <small>/ 5. Signatures</small></div>
+<div class="sec"><b>৫</b> স্বাক্ষর <small>/ Signatures</small></div>
 <div class="signs">
 <div class="sig"><div class="sigbox" data-sig></div>অভিভাবকের স্বাক্ষর<small>Guardian's Signature</small></div>
 <div class="sig"><div class="sigbox" data-sig></div>পিতার স্বাক্ষর<small>Father's Signature</small></div>
@@ -106,13 +120,12 @@ button{border:0;border-radius:8px;background:#14663f;color:#fff;padding:11px 20p
 <div class="sig"><div class="sigbox" data-sig></div>মুহতামিম সাহেবের স্বাক্ষর<small>Principal's (Muhtamim) Signature</small></div>
 </div>
 <div class="blank"></div>
-</main>
+</div></main>
 
 <div class="actions">
-<button type="button" onclick="document.body.classList.remove('bw');window.print()">PDF / প্রিন্ট · PDF / Print</button>
+<button type="button" onclick="window.print()">PDF / প্রিন্ট · PDF / Print</button>
 <button type="button" class="black" onclick="window.print()">সাদা-কালো প্রিন্ট · Black &amp; White Print</button>
-</div>
-</div>
+</div></div>
 
 <div id="modal"><div class="mbox"><b>এইখানে স্বাক্ষর আঁকুন / Draw signature here</b>
 <canvas id="pad" width="520" height="220"></canvas>
